@@ -268,6 +268,10 @@ section{padding-block:96px}
 .social small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
 .social svg{width:18px;height:18px}
 
+.msgcard{width:100%;max-width:880px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;text-align:left;padding:30px}
+.msgcard h3{font-size:1.5rem;margin:8px 0 6px}.msgcard .msghead p{margin:0;color:var(--muted)}
+.msgcard .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.msgcard{grid-template-columns:minmax(0,1fr)}.msgcard .two{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:34px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -352,7 +356,7 @@ body.entered .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
     <div class="navbar glass">
       <a class="logo" href="#top">shreyansh<span>.</span></a>
       <ul class="navlinks" id="navlinks">
-        <li><a href="#freelance">Hire me</a></li>
+        <li><a href="freelance.html">Hire me</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#beyond">Beyond code</a></li>
@@ -421,7 +425,7 @@ body.entered .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
       </div>
       <div class="hire glass reveal">
         <div><h3>Have a project in mind?</h3><p>Tell me what you want to build. I reply within a day.</p></div>
-        <div class="cta" style="margin:0"><a class="btn primary" href="#contact">Start a project</a></div>
+        <div class="cta" style="margin:0"><a class="btn primary" href="freelance.html#start">Start a project</a><a class="btn ghost" href="freelance.html">How I work →</a></div>
       </div>
     </div>
   </section>
@@ -644,6 +648,16 @@ body.entered .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
             <button class="btn ghost sm" type="button" id="copyNum">Copy number</button>
           </div>
         </div>
+      </div>
+      <div class="cc glass reveal msgcard">
+        <div class="msghead"><span class="k">Message</span><h3>Write to me right here</h3><p>No email app needed. It lands straight in my inbox and I reply within a day.</p></div>
+        <form data-send data-subject="New message · portfolio contact" data-done="Thanks for writing. I'll reply to your email within a day.">
+          <div class="two"><label>Your name<input name="name" id="cf-name" autocomplete="name" required></label>
+          <label>Your email<input name="email" id="cf-email" type="email" autocomplete="email" required></label></div>
+          <label>What's it about?<select name="topic" id="cf-topic"><option>Freelance project</option><option>Internship / job</option><option>Collaboration</option><option>Just saying hi</option></select></label>
+          <label>Message<textarea name="message" id="cf-msg" required placeholder="Tell me what you're building or what you need"></textarea></label>
+          <button class="btn primary" type="submit">Send message</button>
+        </form>
       </div>
       <div class="socials reveal">
         <a class="social glass" id="liSocial" href="#" target="_blank" rel="noopener"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></span><span>LinkedIn<small>Let's connect</small></span></a>
@@ -869,6 +883,7 @@ addEventListener("keydown",e=>{if(!done&&(e.key==="Enter"||e.key==="Escape"))ope
 })();
 </script>
 
+<script src="forms.js" defer></script>
 <script src="singularity.js" defer></script>
 </body>
 </html>

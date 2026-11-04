@@ -462,4 +462,47 @@ function launch(px, py) {
 }
 
 window.singularity = () => launch();   // for the curious who read the console
+
+/* ───────── the DOOM button ───────── */
+const DOOM_CSS = `
+.doom{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid rgba(255,70,70,.45);background:rgba(20,4,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFD9D9;font:700 .8rem var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 0 rgba(255,50,50,.5),0 10px 30px rgba(0,0,0,.45);animation:doomPulse 2.2s infinite;transition:transform .2s}
+.doom:hover{transform:scale(1.06)}
+.doom:focus-visible{outline:2px solid #FF4D4D;outline-offset:3px}
+.doom .core{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A8A,#E01010 45%,#5A0000 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.5),0 0 16px rgba(255,40,40,.8);display:grid;place-items:center;color:#fff;font-size:.95rem}
+.doom.armed{animation:doomShake .08s infinite;background:#3A0000;border-color:#FF4D4D}
+.doom small{display:block;font-size:.6rem;letter-spacing:.1em;color:#FF8C8C;font-weight:500}
+@keyframes doomPulse{0%{box-shadow:0 0 0 0 rgba(255,50,50,.55),0 10px 30px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 14px rgba(255,50,50,0),0 10px 30px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(255,50,50,0),0 10px 30px rgba(0,0,0,.45)}}
+@keyframes doomShake{0%{transform:translate(1px,-1px) rotate(-2deg)}100%{transform:translate(-2px,1px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.doom,.doom.armed{animation:none}}
+`;
+function doomButton() {
+  if (document.querySelector('.doom')) return;
+  const s = document.createElement('style'); s.textContent = DOOM_CSS; document.head.appendChild(s);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'doom'; b.setAttribute('aria-label', 'Doom button: unleashes a black hole on this page');
+  b.innerHTML = '<span class="core" aria-hidden="true">☢</span><span><span class="t">Don\'t press</span><small>doom button</small></span>';
+  document.body.appendChild(b);
+  const t = b.querySelector('.t');
+  const lines = ["Don't press", 'Seriously?', 'Last warning'];
+  let i = 0, timer = 0, counting = false;
+  const reset = () => { i = 0; counting = false; t.textContent = lines[0]; b.classList.remove('armed'); };
+  b.onclick = () => {
+    if (running || counting) return;
+    clearTimeout(timer);
+    if (i < 2) { t.textContent = lines[++i]; b.classList.add('armed'); timer = setTimeout(reset, 2600); return; }
+    counting = true;
+    let n = 3;
+    const tick = () => {
+      if (n === 0) { t.textContent = 'Goodbye'; const r = b.getBoundingClientRect(); setTimeout(() => { launch(r.left + r.width / 2, r.top + r.height / 2); reset(); }, 300); return; }
+      t.textContent = 'Doom in ' + n--; timer = setTimeout(tick, 600);
+    };
+    tick();
+  };
+}
+const startDoom = () => {
+  const g = document.getElementById('gate');
+  if (gateOpen()) return doomButton();
+  new MutationObserver((_, o) => { if (gateOpen()) { o.disconnect(); doomButton(); } }).observe(g, { attributes: true });
+};
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', startDoom) : startDoom();
 })();
