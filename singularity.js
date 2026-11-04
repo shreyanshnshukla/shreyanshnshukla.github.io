@@ -244,8 +244,9 @@ function launch(px, py) {
   }
   const go = (name) => { phase = name; phaseT = performance.now(); };
 
-  function frame(now) {
+  function frame() {
     if (ended) return;
+    const now = performance.now();            // one clock for everything (rAF timestamps can drift from it)
     const dt = Math.min((now - last) / 16.67, 3); last = now;
     const t = now - start, pt = now - phaseT;
 
