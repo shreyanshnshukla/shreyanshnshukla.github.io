@@ -6,32 +6,36 @@
 <title>Work with Shreyansh</title>
 <meta name="description" content="Hire Shreyansh Nandan Shukla to design, build and ship your website, web app, mobile app or AI feature. Book a free call.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
 <script>
 (function(){var t='dark';try{t=localStorage.getItem('ss-theme')||'dark'}catch(e){}
-if(t==='dark')document.documentElement.setAttribute('data-theme','dark');})();
+if(t==='paper')document.documentElement.setAttribute('data-theme','paper');})();
 </script>
 <style>
-/* Layout: glass nav → hero with live build terminal → proof strip → services → 5-step process rail → work → brief builder (form + live ticket) → FAQ.
-   Same identity as the portfolio: true black, ember + glacier light, frosted glass. */
+/* Same star-atlas identity as index.html: black, off-white, electric blue. The block at the end of this sheet flattens the older glass styling. */
 :root{
-  --bg:#050506; --bg-2:#0B0C0E; --fg:#F2F1EE; --muted:#9A9DA3; --line:rgba(255,255,255,.09);
-  --glass:rgba(255,255,255,.045); --glass-strong:rgba(255,255,255,.08); --glass-edge:rgba(255,255,255,.14);
-  --ember:#FF7A3D; --glacier:#5CD6E8; --ember-soft:rgba(255,122,61,.16); --glacier-soft:rgba(92,214,232,.14);
-  --blob-a:rgba(255,106,40,.42); --blob-b:rgba(60,190,215,.32);
-  --ok:#5FD39A; --shadow:0 20px 60px rgba(0,0,0,.55);
-  --display:"Syne","Avenir Next",system-ui,sans-serif;
-  --body:"Manrope","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --bg:#0C0C0E; --bg-2:#17171B; --fg:#F5F5F2; --muted:#A3A3AB; --line:rgba(245,245,242,.16);
+  --glass:rgba(245,245,242,.05); --glass-strong:rgba(245,245,242,.1); --glass-edge:rgba(245,245,242,.3);
+  --ember:#3F6BFF; --on-accent:#FFFFFF; --glacier:#6EE7A8; --red:#FF7A6B;
+  --ember-soft:rgba(63,107,255,.25); --glacier-soft:rgba(110,231,168,.16);
+  --ok:#6EE7A8; --shadow:0 24px 60px rgba(0,0,0,.6);
+  --sky:#07080F; --sky-line:rgba(245,245,242,.22); --star:#F5F5F2;
+  --display:"Anybody","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#EEF0F2; --bg-2:#E4E7EA; --fg:#111317; --muted:#575C64; --line:rgba(17,19,23,.1);
-  --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.75); --glass-edge:rgba(255,255,255,.9);
-  --ember:#D9541A; --glacier:#0E8EA3; --ember-soft:rgba(217,84,26,.12); --glacier-soft:rgba(14,142,163,.12);
-  --blob-a:rgba(255,140,80,.45); --blob-b:rgba(80,200,225,.4);
-  --ok:#1E8A55; --shadow:0 20px 50px rgba(30,40,60,.14); color-scheme:light}}
-:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="paper"]{
+  --bg:#E8EDF5; --bg-2:#DCE3EF; --fg:#111D45; --muted:#4C5884; --line:rgba(17,29,69,.2);
+  --glass:rgba(17,29,69,.04); --glass-strong:rgba(17,29,69,.08); --glass-edge:rgba(17,29,69,.35);
+  --ember:#1E3FCF; --on-accent:#FFFFFF; --glacier:#0C7354; --red:#C23A2B;
+  --ember-soft:rgba(30,63,207,.16); --glacier-soft:rgba(12,115,84,.12);
+  --ok:#0C7354; --shadow:0 20px 50px rgba(17,29,69,.16);
+  --sky:#F6F8FC; --sky-line:rgba(17,29,69,.28); --star:#111D45;
+  color-scheme:light;
+}
+
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -202,6 +206,46 @@ footer a{color:var(--fg)}
 .reveal{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .reveal.pre{opacity:0;transform:translateY(24px)}
 @media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-block:36px 56px}}
+
+/* ---- star-atlas retheme: flat panels, square corners, no glow ---- */
+body{font-size:1.0625rem;line-height:1.65}
+.ambient{display:none}
+h1,h2,h3{font-stretch:80%;letter-spacing:0;font-weight:800}
+.hero h1,.final h2{font-stretch:72%;font-weight:900;letter-spacing:-.01em}
+.grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.glass{background:var(--bg-2);border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:6px;box-shadow:none}
+.eyebrow{font-family:var(--body);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none}
+nav.top{background:var(--bg);border-bottom:1px solid var(--line);padding-block:0}
+.navbar,.navbar.glass{background:transparent;border:0;border-radius:0;padding:10px 0}
+.logo{font-stretch:120%;font-size:1rem}.logo span{display:none}
+.navlinks{gap:20px}.navlinks a{color:var(--fg);font-size:1rem;font-weight:400;padding:0;border-radius:0}
+.navlinks a:hover{background:none;text-decoration:underline}
+.btn{font-family:var(--display);font-stretch:90%;border-radius:4px;transition:background .15s,color .15s}
+.btn.primary{background:var(--ember);color:var(--on-accent);box-shadow:none}
+.btn.primary:hover{background:var(--fg);color:var(--bg);transform:none;box-shadow:none}
+.btn.ghost{background:transparent;border-color:var(--glass-edge);backdrop-filter:none}
+.btn.ghost:hover{background:var(--glass-strong);transform:none}
+.status,.status.glass{border:0;background:none;padding:0;border-radius:0;font-size:1rem;font-weight:400;color:var(--muted)}
+.dot{animation:none}
+.lede,.sec-head p{font-size:1.15rem}
+.proof{background:none;backdrop-filter:none}
+.svc:hover{transform:none}.svc::after{display:none}
+.svc .ic,.svc:nth-child(even) .ic{border-radius:4px;background:var(--glass-strong);color:var(--ember)}
+.svc .get li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-right:10px;vertical-align:2px}
+.rail::after,.bar i{background:var(--ember)}
+.step .n{font-family:var(--display)}
+.chip,.chip.live{font-family:var(--body);font-style:italic;font-size:.95rem;letter-spacing:0;text-transform:none;background:none;padding:0;border-radius:0;color:var(--muted)}
+.chip.live{color:var(--ok)}
+.stack li{font-family:var(--body);font-size:.9rem;border-radius:4px;background:none}
+legend,.ticket dt{font-family:var(--body);font-style:italic;font-size:.98rem;font-weight:400;letter-spacing:0;text-transform:none}
+.chips span{border-radius:4px;background:transparent}
+.ticket .th{background:var(--glass-strong)}
+details{border-radius:6px}
+summary{font-stretch:90%}
+.live-url{border-radius:4px}
+.chips label{position:relative}
+.chips input{left:0;top:0;width:1px;height:1px}
+.js .reveal.pre{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -231,7 +275,7 @@ footer a{color:var(--fg)}
         <h1>You bring the idea.<br><span class="grad">I ship the product.</span></h1>
         <p class="lede">Websites, web apps, mobile apps and AI features, designed, built, deployed and made findable on Google by one developer who runs his own startup. Tell me what you want to build and we'll talk it through on a call.</p>
         <div class="cta">
-          <a class="btn primary" href="#start">Build your brief →</a>
+          <a class="btn primary" href="#start">Build your brief</a>
           <a class="btn ghost" href="#work">See what I've built</a>
         </div>
       </div>
@@ -389,11 +433,11 @@ footer a{color:var(--fg)}
     <span class="eyebrow">Ready?</span>
     <h2>Let's build<br><span class="grad">your thing.</span></h2>
     <p>Fill in the brief, or tap the message button and just say hi.</p>
-    <a class="btn primary" href="#start">Build your brief →</a>
+    <a class="btn primary" href="#start">Build your brief</a>
   </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Shreyansh Nandan Shukla</span><span><a href="index.html">← Back to portfolio</a> · shreyanshnandanshukla18@gmail.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Shreyansh Nandan Shukla</span><span><a href="index.html">Back to portfolio</a> · shreyanshnandanshukla18@gmail.com</span></div></footer>
 
 <script>
 document.documentElement.classList.add('js');

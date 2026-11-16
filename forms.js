@@ -8,18 +8,18 @@ const INBOX = 'shreyanshnandanshukla18@gmail.com';
 const ENDPOINT = 'https://formsubmit.co/ajax/' + INBOX;
 
 const CSS = `
-.msg-fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;border:1px solid var(--glass-edge,rgba(255,255,255,.14));background:linear-gradient(100deg,var(--ember,#FF7A3D),#FF9F5A);color:#160A04;font:700 .92rem var(--body,system-ui,sans-serif);cursor:pointer;box-shadow:0 12px 40px rgba(255,122,61,.35);transition:transform .25s}
+.msg-fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:4px;border:1px solid var(--glass-edge,rgba(255,255,255,.14));background:var(--ember,#F5C451);color:var(--on-accent,#141B33);font:700 .92rem var(--display,system-ui,sans-serif);cursor:pointer;box-shadow:var(--shadow,0 12px 40px rgba(0,0,0,.35));transition:transform .25s}
 .msg-fab:hover{transform:translateY(-3px)}
 .msg-fab svg{width:20px;height:20px}
 .msg-fab .ping{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:var(--ok,#5FD39A);border:2px solid var(--bg,#050506)}
-.msg-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:91;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;border-radius:22px;padding:22px;background:var(--bg-2,#0B0C0E);border:1px solid var(--glass-edge,rgba(255,255,255,.14));box-shadow:0 30px 80px rgba(0,0,0,.55);color:var(--fg,#F2F1EE);transform-origin:100% 100%;animation:msgIn .35s cubic-bezier(.2,1.2,.3,1)}
+.msg-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:91;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;border-radius:8px;padding:22px;background:var(--bg-2,#0B0C0E);border:1px solid var(--glass-edge,rgba(255,255,255,.14));box-shadow:0 30px 80px rgba(0,0,0,.55);color:var(--fg,#F2F1EE);transform-origin:100% 100%;animation:msgIn .35s cubic-bezier(.2,1.2,.3,1)}
 @keyframes msgIn{from{opacity:0;transform:scale(.85) translateY(10px)}}
 .msg-panel h3{margin:0;font-family:var(--display,system-ui,sans-serif);font-size:1.35rem;font-weight:800}
 .msg-panel .sub{margin:4px 0 14px;color:var(--muted,#9A9DA3);font-size:.9rem}
 .msg-panel .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.09));background:transparent;color:var(--fg,#F2F1EE);cursor:pointer;font-size:1.1rem}
 .sendform{display:grid;gap:12px}
-.sendform > label,.sendform :not(.chips) > label{display:grid;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#9A9DA3)}
-.sendform input,.sendform textarea,.sendform select{font:500 1rem var(--body,system-ui,sans-serif);color:var(--fg,#F2F1EE);background:var(--glass,rgba(255,255,255,.045));border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;padding:12px 14px;width:100%;text-transform:none;letter-spacing:0;transition:border-color .2s,box-shadow .2s}
+.sendform > label,.sendform :not(.chips) > label{display:grid;gap:6px;font-size:.95rem;color:var(--muted,#9A9DA3)}
+.sendform input,.sendform textarea,.sendform select{font:500 1rem var(--body,system-ui,sans-serif);color:var(--fg,#F2F1EE);background:var(--glass,rgba(255,255,255,.045));border:1px solid var(--line,rgba(255,255,255,.12));border-radius:4px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
 .sendform textarea{min-height:110px;resize:vertical}
 .sendform input:focus,.sendform textarea:focus,.sendform select:focus{outline:none;border-color:var(--ember,#FF7A3D);box-shadow:0 0 0 3px var(--ember-soft,rgba(255,122,61,.16))}
 .sendform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -86,7 +86,7 @@ function fab() {
   b.onclick = () => {
     if (panel) return close();
     panel = document.createElement('div'); panel.className = 'msg-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Send a message');
-    panel.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h3>Say hi 👋</h3><p class="sub">Goes straight to my inbox. I reply within a day.</p>
+    panel.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h3>Say hi</h3><p class="sub">Goes straight to my inbox. I reply within a day.</p>
       <form data-send data-subject="Quick message · portfolio">
         <label>Your name<input name="name" id="qm-name" autocomplete="name" required></label>
         <label>Your email<input name="email" id="qm-email" type="email" autocomplete="email" required></label>
