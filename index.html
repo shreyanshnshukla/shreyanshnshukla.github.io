@@ -4,130 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shreyansh Nandan Shukla · developer, founder of Jevani</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Shreyansh Nandan Shukla builds websites, apps and AI features and gets them found on Google. Founder of Jevani, freelance developer, student at VIT Bhopal.">
+<meta name="description" content="Shreyansh Nandan Shukla builds web apps, mobile apps and AI systems. Founder of Jevani, a clinic SaaS for Indian clinics. Ranked #325 of 4,094 in HackerRank Orchestrate. CSE (AI & ML) at VIT Bhopal.">
+<meta property="og:title" content="Shreyansh Nandan Shukla">
+<meta property="og:description" content="Founder of Jevani. Builds web apps, mobile apps and AI systems.">
+<meta property="og:image" content="https://shreyanshnshukla.github.io/devfest-lucknow.jpg">
+<meta name="theme-color" content="#060608">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
-<script>
-/* theme before paint: "night" chart by default, "paper" chart on request */
-(function(){var t='dark';try{t=localStorage.getItem('ss-theme')||'dark'}catch(e){}
-if(t==='paper')document.documentElement.setAttribute('data-theme','paper');})();
-</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <style>
-/* Identity: a star atlas. Black ground, off-white ink, and the three colours printed atlases use:
-   electric blue (actions), nebula green (live / up now), galaxy red (markers). The hero is the real sky over Lucknow.
-   Token names (--ember, --glacier, --glass…) are kept from the old design because forms.js and freelance.html read them. */
+/* Dark, flat, matte. One 3D moment (the telescope and the projects orbiting it); everything else is type and rules.
+   No glows, no gloss, no icons. Token names kept because forms.js and singularity.js read them. */
 :root{
-  --bg:#0C0C0E; --bg-2:#17171B; --fg:#F5F5F2; --muted:#A3A3AB; --line:rgba(245,245,242,.16);
-  --glass:rgba(245,245,242,.05); --glass-strong:rgba(245,245,242,.1); --glass-edge:rgba(245,245,242,.3);
-  --ember:#3F6BFF; --on-accent:#FFFFFF; --glacier:#6EE7A8; --red:#FF7A6B;
-  --ember-soft:rgba(63,107,255,.25); --glacier-soft:rgba(110,231,168,.16);
-  --ok:#6EE7A8; --shadow:0 24px 60px rgba(0,0,0,.6);
-  --sky:#07080F; --sky-line:rgba(245,245,242,.22); --star:#F5F5F2;
+  --bg:#060608; --bg-2:#111115; --bg-3:#18181D; --fg:#EDEDE8; --muted:#9A9AA4; --line:rgba(237,237,232,.13);
+  --glass:rgba(237,237,232,.04); --glass-strong:rgba(237,237,232,.08); --glass-edge:rgba(237,237,232,.26);
+  --ember:#3F6BFF; --on-accent:#FFFFFF; --glacier:#5FD49A; --red:#FF6B5B;
+  --ember-soft:rgba(63,107,255,.2); --glacier-soft:rgba(95,212,154,.14);
+  --ok:#5FD49A; --shadow:0 20px 50px rgba(0,0,0,.5);
   --display:"Anybody","Arial Narrow","Helvetica Neue",Arial,sans-serif;
   --body:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --mono:var(--body);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
-:root[data-theme="paper"]{
-  --bg:#E8EDF5; --bg-2:#DCE3EF; --fg:#111D45; --muted:#4C5884; --line:rgba(17,29,69,.2);
-  --glass:rgba(17,29,69,.04); --glass-strong:rgba(17,29,69,.08); --glass-edge:rgba(17,29,69,.35);
-  --ember:#1E3FCF; --on-accent:#FFFFFF; --glacier:#0C7354; --red:#C23A2B;
-  --ember-soft:rgba(30,63,207,.16); --glacier-soft:rgba(12,115,84,.12);
-  --ok:#0C7354; --shadow:0 20px 50px rgba(17,29,69,.16);
-  --sky:#F6F8FC; --sky-line:rgba(17,29,69,.28); --star:#111D45;
-  color-scheme:light;
-}
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65;overflow-x:hidden}
 body.locked{overflow:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.02;font-weight:800}
-h2{font-size:clamp(2.1rem,5.4vw,3.6rem);font-stretch:80%;letter-spacing:-.01em}
-h3{font-size:1.3rem;font-stretch:90%;font-weight:700;line-height:1.15}
+h2{font-size:clamp(2.2rem,5.6vw,3.8rem);font-stretch:72%;font-weight:900;letter-spacing:-.01em}
+h3{font-size:1.3rem;font-stretch:88%;font-weight:700;line-height:1.15}
 p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .muted{color:var(--muted)}
-.chartlabel{font-style:italic;color:var(--muted)}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{font-style:italic;color:var(--muted)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;text-decoration:none;font-family:var(--display);font-stretch:90%;font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:4px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;border:1px solid transparent;text-decoration:none;font-family:var(--display);font-stretch:90%;font-weight:700;font-size:.95rem;padding:12px 20px;border-radius:4px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .btn.primary{background:var(--ember);color:var(--on-accent)}
 .btn.primary:hover{background:var(--fg);color:var(--bg)}
-.btn.ghost{border-color:var(--glass-edge);background:transparent}
+.btn.ghost{border-color:var(--glass-edge);background:transparent;color:var(--fg)}
 .btn.ghost:hover{background:var(--glass-strong)}
 .btn.sm{padding:8px 14px;font-size:.85rem}
+.linkbtn{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:.2em}
 kbd{font-family:var(--display);font-size:.78rem;font-weight:700;border:1px solid var(--glass-edge);border-radius:4px;padding:1px 6px}
 
 /* nav */
-nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;position:relative}
 .logo{font-family:var(--display);font-weight:800;font-stretch:120%;font-size:1rem;text-decoration:none;white-space:nowrap}
 .navlinks{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-.navlinks a{text-decoration:none;font-size:1rem}
+.navlinks a{text-decoration:none}
 .navlinks a:hover{text-decoration:underline}
 .nav-right{display:flex;gap:8px;align-items:center}
-.iconbtn{white-space:nowrap;border:1px solid var(--glass-edge);background:transparent;border-radius:4px;height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:.9rem}
+.iconbtn{border:1px solid var(--glass-edge);background:transparent;border-radius:4px;height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;white-space:nowrap}
 .iconbtn:hover{background:var(--glass-strong)}
-.burger{display:none;width:36px;padding:0;justify-content:center}
+.burger{display:none}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:56px 72px}
-.hero h1{font-weight:900;font-stretch:75%;line-height:.86;letter-spacing:-.015em;text-wrap:nowrap}
-.fit{display:block;white-space:nowrap;font-size:clamp(3rem,11vw,7rem);width:max-content}
-.fit + .fit{font-weight:300;font-stretch:110%;margin-top:.12em}
-.hero .lede{font-size:1.3rem;line-height:1.5;max-width:34em;margin-top:28px}
-.status{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--muted)}
-.status i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
-.hint{margin-top:22px;font-size:.95rem;color:var(--muted)}
-
-.skybox{display:grid;gap:14px;justify-items:center}
-.sky-disc{position:relative;width:min(100%,520px);aspect-ratio:1}
-#sky{width:100%;height:100%;display:block;border-radius:50%;touch-action:pan-y;cursor:grab;background:var(--sky)}
-#sky:active{cursor:grabbing}
-.sky-cap{width:min(100%,520px);display:grid;gap:8px}
-.sky-cap .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.sky-cap b{font-family:var(--display);font-stretch:90%;font-weight:700}
-.sky-cap input[type=range]{width:100%;accent-color:var(--ember);margin:0}
-.sky-cap small{color:var(--muted);font-size:.9rem;line-height:1.4}
-.linkbtn{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:.2em;color:var(--ember)}
+/* hero: the 3D scene */
+.hero{position:relative;height:calc(100svh - 61px);min-height:600px;max-height:980px;overflow:hidden;border-bottom:1px solid var(--line)}
+#orrery{position:absolute;inset:0}
+#orrery canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#orrery canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.plabel{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--glass-edge);background:rgba(6,6,8,.72);border-radius:4px;padding:3px 9px;font-family:var(--display);font-stretch:88%;font-weight:700;font-size:.82rem;white-space:nowrap;will-change:transform}
+.plabel:hover,.plabel.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding-bottom:44px}
+.hero-copy .col{max-width:min(600px,52%);pointer-events:auto}
+.hero h1{font-weight:900;font-stretch:72%;line-height:.86;letter-spacing:-.015em}
+.fit{display:block;white-space:nowrap;font-size:clamp(3rem,9vw,7rem);width:max-content}
+.fit + .fit{font-weight:300;font-stretch:112%;margin-top:.1em}
+.lede{font-size:1.25rem;line-height:1.5;margin-top:22px;max-width:30em}
+.status{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.readout{position:absolute;right:max(20px,calc((100vw - 1200px)/2 + 20px));bottom:44px;z-index:2;width:290px;background:rgba(6,6,8,.78);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.readout b{display:block;font-family:var(--display);font-stretch:85%;font-size:1.15rem;margin-top:2px}
+.readout p{font-size:.95rem;color:var(--muted);line-height:1.45;margin-top:4px}
+.readout .tip{margin-top:10px;font-size:.85rem}
+body.no3d .labels,body.no3d .readout{display:none}
 
 /* sections */
-section{padding-block:88px;border-top:1px solid var(--line)}
-.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:44em}
+section{padding-block:92px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:46em}
 .sec-head p{color:var(--muted);font-size:1.15rem}
 
-/* work */
-.legend{display:flex;gap:22px;flex-wrap:wrap;list-style:none;margin:0;padding:0;color:var(--muted);font-style:italic;font-size:.98rem}
-.mark{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;flex:none}
-.mark.live{border-radius:50%;background:var(--glacier)}
-.mark.build{border:2px dashed var(--ember);border-radius:2px}
-.mark.open{border:2px solid var(--red);border-radius:50%/35%;transform:rotate(-25deg)}
-.proj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;padding-block:36px;border-top:1px solid var(--line)}
-.proj:first-of-type{margin-top:32px}
-.proj h3{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;font-stretch:70%;line-height:.95}
+/* the two main photos */
+.prints{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
+.print{margin:0;perspective:1100px}
+.frame{display:block;width:100%;border:0;padding:0;background:var(--bg-2);border-radius:6px;overflow:hidden;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.frame img{width:100%;height:auto}
+.print figcaption{margin-top:16px;display:grid;gap:4px;max-width:34em}
+.print figcaption p{color:var(--muted)}
+.gallery-head{margin-top:72px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.gallery{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery button{border:0;padding:0;border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:var(--bg-2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.gallery button:hover img{opacity:.8}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:44px;padding-block:40px;border-top:1px solid var(--line)}
+.proj h3{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:900;font-stretch:68%;line-height:.95}
 .proj .what{font-style:italic;color:var(--muted);margin-top:8px;font-size:1.1rem}
-.proj .state{margin-top:16px;display:flex;align-items:center}
-.proj .btn{margin-top:20px}
-.proj-r{display:grid;gap:18px;align-content:start;max-width:40em}
-.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}
+.state{margin-top:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.state i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--muted)}
+.state.live i{background:var(--ok)}
+.state.build i{background:var(--ember)}
+.proj .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.proj-r{display:grid;gap:16px;align-content:start;max-width:42em}
+.proj-r h4{font-family:var(--display);font-stretch:88%;font-size:1rem;margin:6px 0 -6px}
+.proj-r ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.proj-r li::marker{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin:0}
 .facts div{display:grid}
 .facts dt{color:var(--muted);font-size:.9rem;order:2}
-.facts dd{margin:0;font-family:var(--display);font-stretch:85%;font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
-.built{color:var(--muted);font-size:.98rem}
-
-.gh{margin-top:56px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.facts dd{margin:0;font-family:var(--display);font-stretch:82%;font-weight:800;font-size:1.45rem;font-variant-numeric:tabular-nums}
+.stack{color:var(--muted);font-size:.98rem}
+.minor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:20px}
+.minor article{border-top:1px solid var(--line);padding-block:22px;display:grid;gap:8px;align-content:start}
+.minor p{color:var(--muted)}
+.gh{margin-top:64px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:44px}
 .gh ul{list-style:none;margin:0;padding:0}
 .gh li{border-top:1px solid var(--line);padding-block:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
 .gh li:last-child{border-bottom:1px solid var(--line)}
@@ -135,6 +137,16 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .gh li a:hover{text-decoration:underline}
 .gh li span{color:var(--muted);font-size:.95rem}
 .gh li p{grid-column:1/-1;color:var(--muted);font-size:.98rem}
+
+/* milestones */
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-bottom:56px}
+.numbers div{border-top:1px solid var(--fg);padding-top:16px}
+.numbers b{display:block;font-family:var(--display);font-weight:900;font-stretch:66%;font-size:clamp(3rem,7vw,5.2rem);line-height:.9;font-variant-numeric:tabular-nums}
+.numbers p{color:var(--muted);margin-top:10px;max-width:22em}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;padding-block:22px;border-top:1px solid var(--line)}
+.timeline time{font-style:italic;color:var(--muted)}
+.timeline p{color:var(--muted);margin-top:6px;max-width:42em}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
@@ -144,42 +156,33 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .hire p{color:var(--muted);margin-top:6px}
 
 /* experience */
-.role{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-block:28px;border-top:1px solid var(--line)}
+.role{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding-block:28px;border-top:1px solid var(--line)}
 .role .when{color:var(--muted);font-style:italic}
 .role .org{font-family:var(--display);font-stretch:90%;font-weight:700;display:block;font-style:normal;color:var(--fg)}
-.role p{margin-top:10px;max-width:40em}
+.role p{margin-top:10px;max-width:42em}
 .role .does{color:var(--muted);font-size:.98rem}
 
 /* night sky */
-.astro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
-.scope img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%;cursor:pointer}
+.astro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.scope figure{margin:0}
+.scope img{border-radius:6px;aspect-ratio:4/5;height:auto;object-fit:cover;width:100%;cursor:pointer}
 .scope figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scope figcaption b{font-family:var(--display);font-stretch:90%}
-.scope figure{margin:0}
 .moon{display:flex;gap:24px;align-items:center;padding-bottom:28px}
-.moon canvas{flex:none;width:112px;height:112px;cursor:pointer}
+.moon canvas{flex:none;width:104px;height:104px;cursor:pointer}
 .moon h3{font-size:1.7rem}
-.upnow h3{margin-bottom:6px}
 .upnow ul{list-style:none;margin:14px 0 0;padding:0}
 .upnow li{border-top:1px solid var(--line);padding-block:13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
 .upnow li b{font-family:var(--display);font-stretch:90%}
 .upnow li span{color:var(--muted);font-size:.98rem;grid-column:1}
 .upnow li em{grid-row:1/3;grid-column:2;font-style:normal;font-family:var(--display);font-stretch:85%;font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
-.upnow li.up em{color:var(--glacier)}
-.upnow li.down{opacity:.75}
-
-/* photos */
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.gallery button{border:0;padding:0;border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:var(--bg-2)}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery button:hover img{opacity:.85}
-.after{margin-top:22px;display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
-.after p{max-width:36em;color:var(--muted)}
+.upnow li.up em{color:var(--ok)}
+.upnow li.down{opacity:.72}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.contact h2{font-size:clamp(2.6rem,7vw,5rem);font-weight:900;font-stretch:70%;line-height:.92}
-.contact .lede{margin-top:20px;color:var(--muted);font-size:1.15rem;max-width:30em}
+.contact h2{font-size:clamp(2.6rem,7vw,5rem);font-stretch:66%;line-height:.92}
+.contact .lede{color:var(--muted);font-size:1.15rem}
 .ways{list-style:none;margin:32px 0 0;padding:0}
 .ways li{border-top:1px solid var(--line);padding-block:16px;display:grid;gap:8px}
 .ways .v{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:1.1rem;word-break:break-all}
@@ -191,45 +194,44 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .msg .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .seek{margin-top:26px;color:var(--muted)}
 
-footer{padding-block:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
+footer{padding-block:30px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:baseline}
+footer .linkbtn{color:var(--fg)}
 
-/* toast, lightbox */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:120;padding:10px 18px;border-radius:4px;background:var(--fg);color:var(--bg);font-family:var(--display);font-stretch:90%;font-weight:700;font-size:.9rem;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.lightbox{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:24px 16px}
+.lightbox{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:24px 16px}
 .lightbox img{max-height:86vh;width:auto;border-radius:6px}
 .lightbox button{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:4px;padding:8px 16px}
 
-/* command menu */
 .cmd{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.6);display:grid;justify-items:center;align-items:start;padding:12vh 16px 0}
 .cmd-box{width:min(560px,100%);background:var(--bg-2);border:1px solid var(--glass-edge);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
 .cmd-box input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:1.15rem;padding:16px 18px;outline:none}
 .cmd-box ul{list-style:none;margin:0;padding:6px;max-height:min(52vh,420px);overflow:auto}
 .cmd-box li{padding:10px 12px;border-radius:4px;display:flex;justify-content:space-between;gap:12px;cursor:pointer}
-.cmd-box li small{color:var(--muted);font-style:italic}
-.cmd-box li[aria-selected="true"]{background:var(--ember);color:var(--on-accent)}
-.cmd-box li[aria-selected="true"] small{color:inherit}
+.cmd-box li small{font-style:italic}
+.cmd-box li[aria-selected="true"]{background:var(--ember);color:#fff}
 .cmd-box .none{padding:16px 18px;color:var(--muted)}
 
 /* fruit gate */
-#gate{position:fixed;inset:0;z-index:100;background:#07080F;color:#F5F5F2;touch-action:none;user-select:none;-webkit-user-select:none}
+#gate{position:fixed;inset:0;z-index:100;background:#060608;color:#EDEDE8;touch-action:none;user-select:none;-webkit-user-select:none}
 #gate canvas{position:absolute;inset:0;width:100%;height:100%}
 .gate-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(24px,env(safe-area-inset-top,0px)) 20px max(24px,env(safe-area-inset-bottom,0px))}
 .gate-ui .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .gate-ui b{font-family:var(--display);font-size:1.1rem;font-variant-numeric:tabular-nums}
 .gate-mid{text-align:center;display:grid;gap:10px}
-.gate-mid strong{font-family:var(--display);font-weight:900;font-stretch:75%;font-size:clamp(2.4rem,9vw,5.5rem);line-height:.95}
+.gate-mid strong{font-family:var(--display);font-weight:900;font-stretch:72%;font-size:clamp(2.4rem,9vw,5.5rem);line-height:.95}
+.gate-ui p{color:#9A9AA4}
 #gate.won .gate-mid{opacity:0}
-.gate-ui p{color:#A3A3AB;text-align:center}
-.gate-ui button{pointer-events:auto;border:1px solid rgba(244,239,223,.4);background:transparent;color:inherit;border-radius:4px;padding:8px 14px}
-.gate-done{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--display);font-weight:900;font-stretch:75%;font-size:clamp(2.4rem,10vw,6rem);opacity:0;transition:opacity .3s}
+.gate-ui button{pointer-events:auto;border:1px solid rgba(237,237,232,.4);background:transparent;color:inherit;border-radius:4px;padding:8px 14px}
+.gate-done{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--display);font-weight:900;font-stretch:72%;font-size:clamp(2.4rem,10vw,6rem);opacity:0;transition:opacity .3s}
 #gate.won .gate-done{opacity:1}
 
-@media (max-width:960px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:36px}
+@media (max-width:1000px){
   .proj,.gh,.astro,.contact{grid-template-columns:minmax(0,1fr);gap:24px}
-  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services,.minor{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{display:none}
+  .hero-copy .col{max-width:100%}
 }
 @media (max-width:760px){
   .navlinks{display:none;position:absolute;top:100%;left:-20px;right:-20px;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -237,18 +239,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   .navlinks a{display:block;padding:10px 0}
   .burger{display:inline-flex}
   .iconbtn .wide{display:none}
-  .services{grid-template-columns:minmax(0,1fr)}
-  .role{grid-template-columns:minmax(0,1fr);gap:8px}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{height:auto;min-height:0;max-height:none}
+  #orrery{position:relative;height:58svh;min-height:340px}
+  .hero-copy{position:static;padding-block:8px 48px}
+  .prints{grid-template-columns:minmax(0,1fr)}
+  .services,.minor,.numbers{grid-template-columns:minmax(0,1fr)}
+  .numbers{gap:28px}
+  .role,.timeline li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .msg .two{grid-template-columns:minmax(0,1fr)}
   .msg{padding:22px}
-  section{padding-block:64px}
-  .hero .lede{font-size:1.15rem}
+  section{padding-block:68px}
+  .lede{font-size:1.12rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* the floating buttons added by forms.js and singularity.js: flat, no icon, no glow */
+.doom{border-radius:4px!important;border:1px solid var(--glass-edge)!important;background:var(--bg-2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;color:var(--fg)!important;font-family:var(--display)!important;letter-spacing:0!important;text-transform:none!important;padding:8px 14px!important;animation:none!important}
+.doom .core{display:none!important}
+.doom small{color:var(--muted)!important;letter-spacing:0!important;font-family:var(--display)!important}
+.msg-fab{box-shadow:none!important}
+.msg-fab svg,.msg-fab .ping{display:none!important}
+.msg-fab .lbl{display:inline!important}
+.msg-fab{padding:12px 16px!important}
+@media (max-width:760px){.plabel{font-size:.74rem;padding:2px 7px}}
 </style>
 </head>
 <body class="locked">
@@ -259,112 +276,195 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
       <a class="logo" href="#top">Shreyansh N. Shukla</a>
       <ul class="navlinks" id="navlinks">
         <li><a href="#work">Work</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#out-there">Photos</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#astronomy">Night sky</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="freelance.html">Hire me</a></li>
       </ul>
       <div class="nav-right">
         <button class="iconbtn" id="cmdOpen" type="button" aria-haspopup="dialog"><span class="wide">Jump to</span> <kbd>/</kbd></button>
-        <button class="iconbtn" id="themeBtn" type="button">Paper chart</button>
-        <button class="iconbtn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+        <button class="iconbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       </div>
     </div>
   </div>
 </nav>
 
 <main id="top">
-  <div class="wrap">
-    <header class="hero">
-      <div id="heroText">
+  <header class="hero">
+    <div id="orrery">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="labels" id="labels"></div>
+    </div>
+    <div class="hero-copy">
+      <div class="wrap"><div class="col" id="heroText">
         <h1 aria-label="Shreyansh Nandan Shukla"><span class="fit">Shreyansh</span><span class="fit">Nandan Shukla</span></h1>
-        <p class="lede">I build websites, apps and AI features, ship them, and then get them found on Google. I run Jevani, a healthcare platform, take on freelance projects, and study computer science at VIT Bhopal.</p>
-        <p class="status"><i></i>Taking freelance projects and looking for internships</p>
+        <p class="lede">I build products end to end: a clinic SaaS that runs on web and Android, AI agents, and the backends under them. Founder of Jevani. CSE (AI and ML) at VIT Bhopal.</p>
+        <p class="status"><i></i>Open to software, AI/ML and backend internships, and freelance work</p>
         <div class="cta">
-          <a class="btn primary" href="freelance.html#start">Start a project</a>
-          <a class="btn ghost" href="#work">See what I've built</a>
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn ghost" href="freelance.html#start">Start a project</a>
         </div>
-        <p class="hint">Press <kbd>/</kbd> to jump anywhere on this site.</p>
-      </div>
-      <div class="skybox">
-        <div class="sky-disc">
-          <canvas id="sky" role="img" aria-label="Live star chart of the sky over Lucknow"></canvas>
-        </div>
-        <div class="sky-cap">
-          <div class="row"><b id="skyTitle">The sky over Lucknow right now</b><button class="linkbtn" id="skyNow" type="button" hidden>Back to now</button></div>
-          <label class="visually-hidden" for="skyTime">Turn time, in minutes from now</label>
-          <input id="skyTime" type="range" min="-720" max="720" step="5" value="0">
-          <small id="skyNote">Drag the chart or the slider to turn time. The bright stars and the Moon, worked out in your browser for my rooftop in Lucknow, where the telescope lives.</small>
-        </div>
-      </div>
-    </header>
-  </div>
+      </div></div>
+    </div>
+    <aside class="readout" aria-live="polite">
+      <span class="note">In the eyepiece</span>
+      <b id="roName">Tonight's Moon</b>
+      <p id="roText">Point the telescope at a project: hover or tap one of the planets.</p>
+      <p class="note tip">Drag sideways to turn the system.</p>
+    </aside>
+  </header>
 
   <!-- WORK -->
   <section id="work">
     <div class="wrap">
       <div class="sec-head">
         <h2>Things I've built</h2>
-        <ul class="legend" aria-label="What the markers mean">
-          <li><span class="mark live"></span>Live, with real users</li>
-          <li><span class="mark build"></span>Being built</li>
-          <li><span class="mark open"></span>Shipped, open source</li>
-        </ul>
+        <p>Products with real users, real constraints and decisions I had to defend. The planets above are these projects; the telescope is mine.</p>
       </div>
 
-      <article class="proj">
+      <article class="proj" id="p-jevani">
         <div>
           <h3>Jevani</h3>
           <p class="what">Healthcare, made simple</p>
-          <p class="state"><span class="mark live"></span>Live. I'm the founder.</p>
-          <a class="btn ghost sm" href="https://jevani-app.netlify.app" target="_blank" rel="noopener">Open the live app</a>
+          <p class="state live"><i></i>Live, with users in testing. I'm the founder.</p>
+          <div class="links"><a class="btn ghost sm" href="https://jevani-app.netlify.app" target="_blank" rel="noopener">Open the live app</a></div>
         </div>
         <div class="proj-r">
-          <p>Users book doctors and keep their health records in one place. Clinics run on it as a subscription, with several doctors and front-desk staff on one account, and payments go straight to the clinic's own gateway. It runs on the web and as an Android app.</p>
+          <p>A health platform for users, doctors and clinics. Users book appointments, keep their records in one place and carry an emergency card. Clinics run their front desk on it as a subscription.</p>
+          <h4>Decisions worth asking me about</h4>
+          <ul>
+            <li>Multi-tenant clinic model: a clinic is an organisation with several doctors and front-desk staff, and one doctor can work at more than one clinic.</li>
+            <li>Jevani never holds money. Appointment payments go straight to each clinic's own payment gateway, which keeps the platform out of the funds flow.</li>
+            <li>Web and Android (React Native with Expo) share one Supabase backend. Migrations go to a staging project first, never straight to production.</li>
+            <li>AI reads uploaded medical documents and summarises them, with separate roles for users, doctors, hospitals and medical supervisors.</li>
+          </ul>
           <dl class="facts">
-            <div><dd>15</dd><dt>users in testing</dt></div>
             <div><dd>Web + Android</dd><dt>one backend</dt></div>
-            <div><dd>Clinic SaaS</dd><dt>in progress</dt></div>
+            <div><dd>4 roles</dd><dt>users, doctors, hospitals, supervisors</dt></div>
+            <div><dd>Hospital</dd><dt>doctors and staff gave feedback</dt></div>
           </dl>
-          <p class="built">Built with React, Vite, Supabase, Gemini AI, React Native, Expo and Netlify.</p>
+          <p class="stack">React, Vite, Supabase (Postgres, auth, storage), Gemini, React Native, Expo, EAS, Netlify.</p>
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj" id="p-avlokan">
+        <div>
+          <h3>Avlokan</h3>
+          <p class="what">Divya Drishti for every city</p>
+          <p class="state build"><i></i>Being built. Starting with Indore.</p>
+        </div>
+        <div class="proj-r">
+          <p>Machine learning on satellite imagery to spot illegal construction, including in remote areas nobody visits, and to flag flood and landslide risk. Findings land in an admin panel with guidance for each area, and alerts go to the officials responsible.</p>
+          <p class="stack">Python, satellite imagery, computer vision models, Azure.</p>
+        </div>
+      </article>
+
+      <article class="proj" id="p-eatatezz">
         <div>
           <h3>EatAtEzz</h3>
-          <p class="what">Street food worth queueing for</p>
-          <p class="state"><span class="mark build"></span>Being built. Launching first in Lucknow.</p>
+          <p class="what">Easy to find out what to eat</p>
+          <p class="state build"><i></i>Being built. Launching in Lucknow.</p>
         </div>
         <div class="proj-r">
-          <p>A map of the street food stalls people actually queue for. Anyone can find and review vendors, vendors claim their own listing, and food bloggers publish curated Food Playlists. The data model handles many cities from day one.</p>
-          <p class="built">Built with Next.js, TypeScript, Tailwind, Supabase, Leaflet and OpenStreetMap.</p>
+          <p>A map of the street food stalls people actually queue for. Anyone can find and review vendors, vendors claim their own listing, and food bloggers publish Food Playlists.</p>
+          <ul>
+            <li>The data model is multi-city from day one, even though launch is one city, so expanding is configuration rather than a rewrite.</li>
+            <li>Maps run on Leaflet and OpenStreetMap instead of a paid maps API.</li>
+          </ul>
+          <p class="stack">Next.js, TypeScript, Tailwind, Supabase, Leaflet, OpenStreetMap.</p>
         </div>
       </article>
 
-      <article class="proj">
+      <article class="proj" id="p-ghost">
         <div>
-          <h3>VisionCraft</h3>
-          <p class="what">Computer vision in the browser</p>
-          <p class="state"><span class="mark open"></span>Shipped. Code is public.</p>
-          <a class="btn ghost sm" href="https://github.com/shreyanshnshukla/visioncraft" target="_blank" rel="noopener">Read the code on GitHub</a>
+          <h3>Ghost Data</h3>
+          <p class="what">A deletion-audit agent</p>
+          <p class="state live"><i></i>HackerRank Orchestrate, October 2026</p>
         </div>
         <div class="proj-r">
-          <p>A web app that puts computer-vision tools behind a simple interface, so anyone can run image analysis without setting up a Python environment first.</p>
+          <p>An agent that checks whether data a user asked to delete is really gone, built for the "Ghost Data Still Exists" challenge. The submission was followed by a 30-minute interview with an AI judge on how and why it works.</p>
+          <dl class="facts">
+            <div><dd>#325</dd><dt>of 4,094 entrants</dt></div>
+            <div><dd>Top 8%</dd><dt>verified by HackerRank</dt></div>
+          </dl>
         </div>
       </article>
+
+      <article class="proj" id="p-sopi">
+        <div>
+          <h3>SopiAi</h3>
+          <p class="what">A voice-controlled desktop agent</p>
+          <p class="state"><i></i>Personal project. Code is private.</p>
+        </div>
+        <div class="proj-r">
+          <p>Sopi runs on my laptop and takes spoken commands: opening and controlling apps, and sending WhatsApp messages to my contacts by voice. The interface is a slow particle field that reacts while it listens.</p>
+          <p class="stack">Python, speech recognition, Gemini, desktop automation.</p>
+        </div>
+      </article>
+
+      <div class="minor">
+        <article id="p-offertrust"><h3>OfferTrust</h3><p>A portal for verifying recruitment offers before candidates act on them. Built for PromptWars 2026.</p></article>
+        <article id="p-visioncraft"><h3>VisionCraft</h3><p>Computer-vision tools in the browser, no Python setup needed. <a href="https://github.com/shreyanshnshukla/visioncraft" target="_blank" rel="noopener">Code on GitHub</a></p></article>
+        <article><h3>This site</h3><p>Hand-written HTML, CSS and JavaScript, with three.js for the 3D scene. No framework, no tracking. The Moon and sky data are calculated in your browser.</p></article>
+      </div>
 
       <div class="gh">
         <div>
           <h3>What I pushed lately</h3>
-          <p class="muted" style="margin-top:8px">Pulled live from GitHub each time this page loads, so it's never out of date.</p>
+          <p class="muted" style="margin-top:8px">Pulled live from GitHub each time this page loads.</p>
         </div>
-        <div>
-          <ul id="repos" aria-live="polite"><li><span>Loading repositories from GitHub…</span></li></ul>
-        </div>
+        <ul id="repos" aria-live="polite"><li><span>Loading repositories from GitHub…</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section id="milestones">
+    <div class="wrap">
+      <div class="sec-head"><h2>Milestones</h2></div>
+      <div class="numbers">
+        <div><b>#325</b><p>of 4,094 in HackerRank Orchestrate, top 8%.</p></div>
+        <div><b>82%</b><p>NPTEL Cloud Computing from IIT Kharagpur, Elite with Silver.</p></div>
+        <div><b>7</b><p>projects shipped or being built, from a live clinic SaaS to AI agents.</p></div>
+      </div>
+      <ol class="timeline">
+        <li><time>December 2026</time><div><h3>Ran PR, sponsorship and registrations for CipherX</h3><p>CipherX was UX Club's tech treasure hunt at VIT Bhopal.</p></div></li>
+        <li><time>November 2026</time><div><h3>Startup Buildathon India 2026, with Jevani</h3><p>Solo entry in Hack2Skill's in-person buildathon, pitching Jevani.</p></div></li>
+        <li><time>November 2026</time><div><h3>Built OfferTrust for PromptWars 2026</h3><p>A verified recruitment-offer portal, for Codex Monarch's PromptWars on Hack2Skill.</p></div></li>
+        <li><time>November 2026</time><div><h3>GDG DevFest Lucknow 2026</h3><p>Builder Pass at The Centrum, building along in the Neo4j graph session.</p></div></li>
+        <li><time>October 2026</time><div><h3>Ranked #325 of 4,094 in HackerRank Orchestrate</h3><p>With Ghost Data, a deletion-audit agent, defended in an AI judge interview.</p></div></li>
+        <li><time>October 2026</time><div><h3>NPTEL Cloud Computing, IIT Kharagpur</h3><p>Elite and Silver certificate with 82%.</p></div></li>
+        <li><time>October 2026</time><div><h3>Started as SEO intern at Phooldan</h3><p>Keyword research, on-page and technical SEO, content and analytics.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="out-there">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Out in the room</h2>
+        <p>Building is half of it. The other half is showing up, talking to people and learning from the ones further ahead.</p>
+      </div>
+      <div class="prints">
+        <figure class="print">
+          <button class="frame" type="button" data-full="stage-vit-bhopal.jpg" aria-label="Open photo: speaking at VIT Bhopal"><img src="stage-vit-bhopal.jpg" alt="Shreyansh speaking into a microphone at a VIT Bhopal podium" width="1200" height="1600" loading="lazy"></button>
+          <figcaption><h3>At the podium, VIT Bhopal</h3><p>I lead PR and outreach for UX Club, so talking to a room is part of the job.</p></figcaption>
+        </figure>
+        <figure class="print">
+          <button class="frame" type="button" data-full="devfest-lucknow.jpg" aria-label="Open photo: GDG DevFest Lucknow 2026"><img src="devfest-lucknow.jpg" alt="Laptops running Neo4j on a table in front of the DevFest Lucknow 2026 stage" width="1600" height="1200" loading="lazy"></button>
+          <figcaption><h3>GDG DevFest Lucknow 2026</h3><p>A day with Lucknow's developer community at The Centrum, building along in the Neo4j graph session.</p></figcaption>
+        </figure>
+      </div>
+      <div class="gallery-head">
+        <h3>Off the clock</h3>
+        <a href="https://drive.google.com/drive/folders/1CKg1BOK1PBDjIssRVvaVwMdxPPWnQ2LS?usp=sharing" target="_blank" rel="noopener">More photography, robotics and astronomy on Drive</a>
+      </div>
+      <div class="gallery">
+        <button type="button" data-full="dusk.jpg" aria-label="Open photo: dusk over the hills"><img src="dusk.jpg" alt="Silhouette looking out over forested hills at dusk" loading="lazy"></button>
+        <button type="button" data-full="terrace.jpg" aria-label="Open photo: terrace"><img src="terrace.jpg" alt="Shreyansh leaning on a red stone railing above open fields" loading="lazy"></button>
+        <button type="button" data-full="mirror.jpg" aria-label="Open photo: festive kurta"><img src="mirror.jpg" alt="Mirror portrait in a printed kurta" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -378,10 +478,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
       </div>
       <div class="services">
         <div class="svc"><h3>Websites</h3><p>Fast, responsive sites for businesses, portfolios and launches, set up to rank on Google from the first day.</p></div>
-        <div class="svc"><h3>Mobile apps</h3><p>Android and iOS from one React Native codebase, with login, data and a backend ready for push notifications.</p></div>
+        <div class="svc"><h3>Mobile apps</h3><p>Android and iOS from one React Native codebase, with login, data and a backend ready for notifications.</p></div>
         <div class="svc"><h3>Web apps and SaaS</h3><p>Dashboards, booking systems and multi-role platforms, like the clinic software I run at Jevani.</p></div>
-        <div class="svc"><h3>AI features</h3><p>Chat assistants, smart search and computer-vision tools added to the product you already have.</p></div>
-        <div class="svc"><h3>SEO and content</h3><p>Keyword research, on-page fixes, technical audits and blog posts that bring in search traffic.</p></div>
+        <div class="svc"><h3>AI features</h3><p>Assistants, document analysis, smart search and computer-vision tools added to the product you already have.</p></div>
+        <div class="svc"><h3>SEO and content</h3><p>Keyword research, on-page fixes, technical audits and posts that bring in search traffic.</p></div>
         <div class="svc"><h3>Other software</h3><p>Internal tools, APIs, automations or a prototype for your pitch. If it runs on a screen, ask me.</p></div>
       </div>
       <div class="hire">
@@ -396,28 +496,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="wrap">
       <div class="sec-head"><h2>Where I work</h2></div>
       <article class="role">
-        <p class="when"><span class="org">Phooldan</span>October 2026 to now</p>
-        <div>
-          <h3>SEO Intern</h3>
-          <p>I cover the full SEO loop for Phooldan's site, from finding what people search for to checking whether the changes moved the numbers.</p>
-          <p class="does">Keyword research, on-page SEO, blog content, technical SEO, analytics.</p>
-        </div>
+        <p class="when"><span class="org">Jevani</span>Founder</p>
+        <div><h3>Founder and developer</h3>
+          <p>I build the product end to end, web app, Android app, database and AI features, and I sit with the clinics that use it.</p>
+          <p class="does">Product, full stack, mobile, clinic onboarding.</p></div>
       </article>
       <article class="role">
-        <p class="when"><span class="org">Jevani</span>Founder</p>
-        <div>
-          <h3>Founder and developer</h3>
-          <p>I build the product end to end: web app, Android app, database and AI features. I also talk to the clinics that will use it.</p>
-          <p class="does">Product, full-stack, mobile, sales.</p>
-        </div>
+        <p class="when"><span class="org">Phooldan</span>October 2026 to now</p>
+        <div><h3>SEO Intern</h3>
+          <p>I run the full SEO loop for Phooldan's site, from finding what people search for to checking whether the changes moved the numbers.</p>
+          <p class="does">Keyword research, on-page and technical SEO, blog content, analytics.</p></div>
       </article>
       <article class="role">
         <p class="when"><span class="org">UX Club, VIT Bhopal</span>Current</p>
-        <div>
-          <h3>Team Lead, PR and Outreach</h3>
-          <p>I lead the club's promotions and outreach: coordinating with speakers and partners, running events and working across teams. It's where I learn how technical work depends on clear communication.</p>
-          <p class="does">Outreach, event execution, speaker and partner coordination.</p>
-        </div>
+        <div><h3>Team Lead, PR and Outreach</h3>
+          <p>I lead the club's promotion and outreach: speakers, partners, sponsors and registrations for events like CipherX.</p>
+          <p class="does">Outreach, sponsorship, event execution.</p></div>
+      </article>
+      <article class="role">
+        <p class="when"><span class="org">Freelance</span>Ongoing</p>
+        <div><h3>Developer for hire</h3>
+          <p>Websites, apps and software for clients, from first call to deployment.</p></div>
       </article>
     </div>
   </section>
@@ -427,50 +526,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="wrap">
       <div class="sec-head">
         <h2>Clear night, telescope out</h2>
-        <p>When the sky is clear the telescope comes out. Tracking the Moon and the planets taught me patience, and how much detail hides inside very big systems.</p>
+        <p>The telescope in the 3D scene is modelled on mine. Tracking the Moon and planets taught me patience, and how much detail hides inside very big systems.</p>
       </div>
       <div class="astro">
-        <div class="scope">
-          <figure>
-            <img src="telescope.jpg" alt="Celestron AstroMaster 70 refractor telescope set up in a courtyard" loading="lazy" width="960" height="1280">
-            <figcaption><b>Celestron AstroMaster 70</b><span class="muted">70 mm aperture, 900 mm focal length, f/13</span></figcaption>
-          </figure>
-        </div>
+        <div class="scope"><figure>
+          <img src="telescope.jpg" alt="Celestron AstroMaster 70 refractor telescope set up in a courtyard" loading="lazy" width="960" height="1280">
+          <figcaption><b>Celestron AstroMaster 70</b><span class="muted">70 mm aperture, 900 mm focal length</span></figcaption>
+        </figure></div>
         <div>
           <div class="moon">
-            <canvas id="moon" width="224" height="224" aria-label="Current Moon phase"></canvas>
-            <div>
-              <p class="chartlabel" id="moonDate">Tonight's Moon</p>
-              <h3 id="moonName">Moon phase</h3>
-              <p class="muted" id="moonInfo">Calculated live for today.</p>
-            </div>
+            <canvas id="moon" width="208" height="208" aria-label="Current Moon phase"></canvas>
+            <div><p class="note" id="moonDate">Tonight's Moon</p><h3 id="moonName">Moon phase</h3><p class="muted" id="moonInfo">Calculated live for today.</p></div>
           </div>
           <div class="upnow">
             <h3>What my 70 mm can reach from Lucknow right now</h3>
-            <p class="muted" id="upNote">Worked out for this minute. The number is how high each one sits above the horizon.</p>
+            <p class="muted" id="upNote" style="margin-top:6px">Worked out for this minute. The number is how high each one sits above the horizon.</p>
             <ul id="targets"></ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PHOTOS -->
-  <section id="photos">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>I shoot what I notice</h2>
-        <p>Photography sharpened my eye for design and storytelling. The banner on my LinkedIn is one of my own shots.</p>
-      </div>
-      <div class="gallery">
-        <button type="button" data-full="dusk.jpg" aria-label="Open photo: dusk over the hills"><img src="dusk.jpg" alt="Silhouette looking out over forested hills at dusk" loading="lazy"></button>
-        <button type="button" data-full="terrace.jpg" aria-label="Open photo: terrace"><img src="terrace.jpg" alt="Shreyansh leaning on a red stone railing above open fields" loading="lazy"></button>
-        <button type="button" data-full="mirror.jpg" aria-label="Open photo: festive kurta"><img src="mirror.jpg" alt="Mirror portrait in a printed kurta" loading="lazy"></button>
-        <button type="button" data-full="telescope.jpg" aria-label="Open photo: telescope"><img src="telescope.jpg" alt="Celestron AstroMaster 70 telescope on its tripod in a courtyard" loading="lazy"></button>
-      </div>
-      <div class="after">
-        <p>I'm also drawn to robotics, where code moves physical things, and I want to take it further alongside AI.</p>
-        <a href="https://drive.google.com/drive/folders/1CKg1BOK1PBDjIssRVvaVwMdxPPWnQ2LS?usp=sharing" target="_blank" rel="noopener">More photography, robotics and astronomy on Drive</a>
       </div>
     </div>
   </section>
@@ -480,38 +553,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="wrap contact">
       <div>
         <h2>Tell me what you're building</h2>
-        <p class="lede">Freelance projects, internships, or just hello. Email works best, and I reply within a day.</p>
+        <p class="lede">Internships, freelance projects, or just hello. Email works best, and I reply within a day.</p>
         <ul class="ways">
-          <li>
-            <span class="v" id="mailText">shreyanshnandanshukla18@gmail.com</span>
-            <div class="row">
-              <a class="btn primary sm" href="mailto:shreyanshnandanshukla18@gmail.com?subject=Hi%20Shreyansh%2C%20project%20enquiry">Write an email</a>
-              <button class="btn ghost sm" type="button" id="copyMail">Copy address</button>
-            </div>
-          </li>
-          <li>
-            <span class="v">Phone, on request</span>
-            <div class="row">
-              <a class="btn ghost sm" id="callBtn" href="#contact">Call me</a>
-              <button class="btn ghost sm" type="button" id="copyNum">Copy number</button>
-            </div>
-          </li>
+          <li><span class="v" id="mailText">shreyanshnandanshukla18@gmail.com</span>
+            <div class="row"><a class="btn primary sm" href="mailto:shreyanshnandanshukla18@gmail.com?subject=Hi%20Shreyansh">Write an email</a><button class="btn ghost sm" type="button" id="copyMail">Copy address</button></div></li>
+          <li><span class="v">Phone, on request</span>
+            <div class="row"><a class="btn ghost sm" id="callBtn" href="#contact">Call me</a><button class="btn ghost sm" type="button" id="copyNum">Copy number</button></div></li>
         </ul>
         <div class="socials">
           <a href="https://www.linkedin.com/in/shreyansh-nandan-shukla/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/shreyanshnshukla" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.instagram.com/_shreyansh.ns_/" target="_blank" rel="noopener">Instagram</a>
         </div>
-        <p class="seek">For internships, I'm looking at software engineering, AI/ML and backend roles. Open-source collaboration is welcome too.</p>
+        <p class="seek">For internships I'm looking at software engineering, AI/ML and backend roles. Open-source collaboration is welcome too.</p>
       </div>
       <div class="msg">
         <h3>Write to me right here</h3>
         <p>No email app needed. It lands in my inbox.</p>
         <form data-send data-subject="New message · portfolio contact" data-done="Thanks for writing. I'll reply to your email within a day.">
-          <div class="two"><label>Your name<input name="name" id="cf-name" autocomplete="name" required></label>
-          <label>Your email<input name="email" id="cf-email" type="email" autocomplete="email" required></label></div>
-          <label>What's it about?<select name="topic" id="cf-topic"><option>Freelance project</option><option>Internship or job</option><option>Collaboration</option><option>Just saying hi</option></select></label>
-          <label>Message<textarea name="message" id="cf-msg" required placeholder="Tell me what you're building or what you need"></textarea></label>
+          <div class="two"><label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label></div>
+          <label>What's it about?<select name="topic"><option>Internship or job</option><option>Freelance project</option><option>Collaboration</option><option>Just saying hi</option></select></label>
+          <label>Message<textarea name="message" required placeholder="Tell me what you're building or what you need"></textarea></label>
           <button class="btn primary" type="submit">Send message</button>
         </form>
       </div>
@@ -521,7 +584,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 
 <footer><div class="wrap">
   <span>© 2026 Shreyansh Nandan Shukla, Lucknow</span>
-  <span><button class="linkbtn" id="fruitOpen" type="button">Take a fruit-slicing break</button></span>
+  <span><button class="linkbtn" id="fruitOpen" type="button">Slice some fruit again</button></span>
 </div></footer>
 
 <div class="toast" id="toast" role="status"></div>
@@ -529,7 +592,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 
 <div class="cmd" id="cmd" hidden>
   <div class="cmd-box" role="dialog" aria-label="Jump to">
-    <input id="cmdIn" type="text" placeholder="Where to? Try “work”, “email”, “moon”…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-label="Search this site">
+    <input id="cmdIn" type="text" placeholder="Where to? Try “jevani”, “email”, “moon”…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-label="Search this site">
     <ul id="cmdList" role="listbox"></ul>
   </div>
 </div>
@@ -553,7 +616,7 @@ const EMAIL="shreyanshnandanshukla18@gmail.com";
 const P=["82","78","53","41","29"]; // phone kept split and reversed so it never sits on the page as text
 const phone=()=>"+91"+P.join("").split("").reverse().join("");
 
-/* ---------- toast + copy ---------- */
+/* toast + copy */
 const toast=$("toast");let tt;
 function say(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),2200)}
 function copy(text,ok,fallbackEl){
@@ -565,54 +628,39 @@ $("copyMail").onclick=copyMail;
 $("copyNum").onclick=()=>copy(phone(),"Number copied");
 $("callBtn").addEventListener("click",e=>{e.preventDefault();location.href="tel:"+phone()});
 
-/* ---------- theme ---------- */
-const themeBtn=$("themeBtn"),themeSubs=[];
-const isPaper=()=>document.documentElement.getAttribute("data-theme")==="paper";
-function setTheme(paper){
-  if(paper)document.documentElement.setAttribute("data-theme","paper");else document.documentElement.removeAttribute("data-theme");
-  themeBtn.textContent=paper?"Night chart":"Paper chart";
-  try{localStorage.setItem("ss-theme",paper?"paper":"dark")}catch(e){}
-  themeSubs.forEach(f=>f());
-}
-themeBtn.textContent=isPaper()?"Night chart":"Paper chart";
-themeBtn.onclick=()=>setTheme(!isPaper());
-
-/* ---------- mobile menu ---------- */
+/* mobile menu */
 const burger=$("burger"),nl=$("navlinks");
-burger.onclick=()=>{const o=nl.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
-nl.addEventListener("click",e=>{if(e.target.tagName==="A"){nl.classList.remove("open");burger.setAttribute("aria-expanded",false)}});
+burger.onclick=()=>{const o=nl.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.textContent=o?"Close":"Menu"};
+nl.addEventListener("click",e=>{if(e.target.tagName==="A"){nl.classList.remove("open");burger.setAttribute("aria-expanded",false);burger.textContent="Menu"}});
 
-/* ---------- hero name: each line is sized to span the column exactly ---------- */
+/* hero name: each line sized to span the text column exactly */
 function fitName(){
   const box=$("heroText"),w=box.clientWidth;if(!w)return;
-  box.querySelectorAll(".fit").forEach(el=>{el.style.fontSize="100px";const n=el.getBoundingClientRect().width;if(n)el.style.fontSize=Math.min(100*w/n,260).toFixed(2)+"px"});
+  box.querySelectorAll(".fit").forEach(el=>{el.style.fontSize="100px";const n=el.getBoundingClientRect().width;if(n)el.style.fontSize=Math.min(100*w/n,170).toFixed(2)+"px"});
 }
 fitName();addEventListener("resize",fitName);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitName);
 
-/* ---------- lightbox ---------- */
+/* lightbox */
 const lb=$("lightbox"),lbImg=$("lbImg");
-document.querySelectorAll(".gallery button").forEach(b=>b.onclick=()=>{lbImg.src=b.dataset.full;lbImg.alt=b.querySelector("img").alt;lb.hidden=false;$("lbClose").focus()});
+document.querySelectorAll("[data-full]").forEach(b=>b.addEventListener("click",()=>{lbImg.src=b.dataset.full;lbImg.alt=b.querySelector("img").alt;lb.hidden=false;$("lbClose").focus()}));
 $("lbClose").onclick=()=>lb.hidden=true;
 lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
 
-/* =====================================================================
-   SKY: real positions for Lucknow (26.85°N, 80.95°E)
-   ===================================================================== */
+/* photo prints lean toward the pointer (3D, no shine) */
+if(!reduce&&matchMedia("(pointer:fine)").matches){
+  document.querySelectorAll(".frame").forEach(f=>{
+    f.addEventListener("pointermove",e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      f.style.transition="transform .08s linear";f.style.transform=`rotateY(${(x*12).toFixed(2)}deg) rotateX(${(-y*9).toFixed(2)}deg) translateZ(0)`});
+    f.addEventListener("pointerleave",()=>{f.style.transition="";f.style.transform=""});
+  });
+}
+
+/* ---------- sky maths for Lucknow (26.85°N, 80.95°E) ---------- */
 const LAT=26.85*Math.PI/180,LON=80.95,RAD=Math.PI/180;
-// name, RA (hours), Dec (degrees), magnitude
-const STARS=[["Sirius",6.752,-16.72,-1.46],["Canopus",6.399,-52.7,-.72],["Arcturus",14.261,19.18,-.05],["Vega",18.616,38.78,.03],["Capella",5.278,46,.08],["Rigel",5.242,-8.2,.13],["Procyon",7.655,5.22,.38],["Betelgeuse",5.919,7.41,.5],["Achernar",1.629,-57.24,.46],["Altair",19.846,8.87,.77],["Aldebaran",4.599,16.51,.85],["Spica",13.42,-11.16,1.04],["Antares",16.49,-26.43,1.09],["Pollux",7.755,28.03,1.14],["Fomalhaut",22.961,-29.62,1.16],["Deneb",20.69,45.28,1.25],["Regulus",10.139,11.97,1.35],["Adhara",6.977,-28.97,1.5],["Castor",7.577,31.89,1.57],["Bellatrix",5.419,6.35,1.64],["Elnath",5.438,28.61,1.65],["Alnilam",5.604,-1.2,1.69],["Alnitak",5.679,-1.94,1.77],["Mintaka",5.533,-.3,2.23],["Saiph",5.796,-9.67,2.06],["Dubhe",11.062,61.75,1.79],["Merak",11.031,56.38,2.37],["Phecda",11.897,53.69,2.44],["Megrez",12.257,57.03,3.31],["Alioth",12.9,55.96,1.77],["Mizar",13.399,54.93,2.27],["Alkaid",13.792,49.31,1.86],["Polaris",2.53,89.26,1.98],["Kochab",14.845,74.16,2.08],["Caph",.153,59.15,2.27],["Schedar",.675,56.54,2.23],["Gamma Cassiopeiae",.945,60.72,2.47],["Ruchbah",1.43,60.24,2.68],["Segin",1.907,63.67,3.38],["Alpheratz",.14,29.09,2.06],["Scheat",23.063,28.08,2.42],["Markab",23.079,15.21,2.49],["Algenib",.221,15.18,2.83],["Mirach",1.162,35.62,2.05],["Almach",2.065,42.33,2.26],["Hamal",2.12,23.46,2],["Mirfak",3.405,49.86,1.79],["Algol",3.136,40.96,2.1],["Alhena",6.629,16.4,1.93],["Denebola",11.818,14.57,2.14],["Algieba",10.333,19.84,2.08],["Alphard",9.46,-8.66,1.98],["Sadr",20.37,40.26,2.2],["Albireo",19.512,27.96,3.1],["Gienah",20.77,33.97,2.46],["Delta Cygni",19.75,45.13,2.87],["Sheliak",18.835,33.36,3.5],["Sulafat",18.982,32.69,3.2],["Tarazed",19.771,10.61,2.72],["Shaula",17.56,-37.1,1.63],["Dschubba",16.006,-22.62,2.3],["Sargas",17.622,-43,1.87],["Kaus Australis",18.403,-34.38,1.85],["Nunki",18.921,-26.3,2.02],["Rasalhague",17.582,12.56,2.07],["Alphecca",15.578,26.71,2.23],["Diphda",.727,-17.99,2.02],["Menkar",3.038,4.09,2.5],["Alcyone",3.791,24.11,2.87],["Mirzam",6.378,-17.96,1.98],["Wezen",7.14,-26.39,1.84],["Peacock",20.427,-56.74,1.94],["Alnair",22.137,-46.96,1.74],["Enif",21.736,9.88,2.4],["Alderamin",21.31,62.59,2.45],["Menkalinan",5.992,44.95,1.9]];
-const LINES=[["Betelgeuse","Bellatrix"],["Bellatrix","Mintaka"],["Mintaka","Alnilam"],["Alnilam","Alnitak"],["Alnitak","Saiph"],["Saiph","Rigel"],["Rigel","Mintaka"],["Betelgeuse","Alnitak"],
- ["Dubhe","Merak"],["Merak","Phecda"],["Phecda","Megrez"],["Megrez","Dubhe"],["Megrez","Alioth"],["Alioth","Mizar"],["Mizar","Alkaid"],
- ["Caph","Schedar"],["Schedar","Gamma Cassiopeiae"],["Gamma Cassiopeiae","Ruchbah"],["Ruchbah","Segin"],
- ["Alpheratz","Scheat"],["Scheat","Markab"],["Markab","Algenib"],["Algenib","Alpheratz"],["Alpheratz","Mirach"],["Mirach","Almach"],
- ["Deneb","Sadr"],["Sadr","Albireo"],["Gienah","Sadr"],["Sadr","Delta Cygni"],["Vega","Sheliak"],["Sheliak","Sulafat"],["Sulafat","Vega"],
- ["Castor","Pollux"],["Sirius","Mirzam"],["Sirius","Wezen"],["Wezen","Adhara"],["Capella","Menkalinan"],["Menkalinan","Elnath"],
- ["Regulus","Algieba"],["Algieba","Denebola"],["Dschubba","Antares"],["Antares","Shaula"]];
-const IDX={};STARS.forEach((s,i)=>IDX[s[0]]=i);
-const dayN=t=>t/864e5+2440587.5-2451545;                                   // days since J2000
-const lstH=d=>(((18.697374558+24.06570982441908*d+LON/15)%24)+24)%24;       // local sidereal time, hours
-function altaz(ra,dec,lst){                                                // → [altitude°, azimuth° from north through east]
+const dayN=t=>t/864e5+2440587.5-2451545;
+const lstH=d=>(((18.697374558+24.06570982441908*d+LON/15)%24)+24)%24;
+function altaz(ra,dec,lst){
   const H=(lst-ra)*15*RAD,D=dec*RAD;
   const alt=Math.asin(Math.sin(D)*Math.sin(LAT)+Math.cos(D)*Math.cos(LAT)*Math.cos(H));
   const az=Math.atan2(-Math.cos(D)*Math.sin(H),Math.sin(D)*Math.cos(LAT)-Math.cos(D)*Math.sin(LAT)*Math.cos(H));
@@ -622,16 +670,14 @@ function ecl2eq(lon,lat){const e=23.439*RAD,l=lon*RAD,b=lat*RAD;
   const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l));
   const dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
   return [((ra/RAD/15)+24)%24,dec/RAD]}
-function sunEq(d){const g=(357.528+.9856003*d)*RAD,L=280.46+.9856474*d;return {lon:L+1.915*Math.sin(g)+.02*Math.sin(2*g),eq:ecl2eq(L+1.915*Math.sin(g)+.02*Math.sin(2*g),0)}}
-function moonEq(d){const M=(134.963+13.064993*d)*RAD,F=(93.272+13.22935*d)*RAD,L=218.316+13.176396*d;
-  const lon=L+6.289*Math.sin(M);return {lon,eq:ecl2eq(lon,5.128*Math.sin(F))}}
-function moonPhase(d){const el=(((moonEq(d).lon-sunEq(d).lon)%360)+360)%360;return el/360}  // 0 new · .5 full
+function sunEq(d){const g=(357.528+.9856003*d)*RAD,L=280.46+.9856474*d,lon=L+1.915*Math.sin(g)+.02*Math.sin(2*g);return {lon,eq:ecl2eq(lon,0)}}
+function moonEq(d){const M=(134.963+13.064993*d)*RAD,F=(93.272+13.22935*d)*RAD,L=218.316+13.176396*d,lon=L+6.289*Math.sin(M);return {lon,eq:ecl2eq(lon,5.128*Math.sin(F))}}
+function moonPhase(d){return ((((moonEq(d).lon-sunEq(d).lon)%360)+360)%360)/360}
 const COMPASS=["north","north-east","east","south-east","south","south-west","west","north-west"];
 const compass=az=>COMPASS[Math.round(az/45)%8];
 const IST={timeZone:"Asia/Kolkata"};
 const fmtTime=t=>new Date(t).toLocaleTimeString("en-IN",{...IST,hour:"numeric",minute:"2-digit"});
 const fmtDay=t=>new Date(t).toLocaleDateString("en-IN",{...IST,weekday:"short",day:"numeric",month:"short"});
-
 function drawMoon(x,cx,cy,r,ph,lit,dark){
   x.save();x.fillStyle=dark;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
   const k=Math.cos(2*Math.PI*ph);x.fillStyle=lit;x.beginPath();
@@ -639,144 +685,68 @@ function drawMoon(x,cx,cy,r,ph,lit,dark){
   else{x.arc(cx,cy,r,-Math.PI/2,Math.PI/2,true);x.ellipse(cx,cy,Math.abs(k)*r,r,0,Math.PI/2,-Math.PI/2,!(k>0))}
   x.fill();x.restore();
 }
+const now0=Date.now(),D0=dayN(now0),PH=moonPhase(D0),ILLUM=(1-Math.cos(2*Math.PI*PH))/2;
+const PHASES=[[.033,"New Moon"],[.22,"Waxing Crescent"],[.28,"First Quarter"],[.47,"Waxing Gibbous"],[.53,"Full Moon"],[.72,"Waning Gibbous"],[.78,"Last Quarter"],[.967,"Waning Crescent"],[1.01,"New Moon"]];
+const PHASE_NAME=PHASES.find(n=>PH<n[0])[1];
+window.__astro={phase:PH,illum:ILLUM,name:PHASE_NAME,drawMoon};
 
-/* ---------- hero chart ---------- */
+/* tonight's Moon + what is up right now */
 (function(){
-  const cv=$("sky"),ctx=cv.getContext("2d"),slider=$("skyTime"),title=$("skyTitle"),nowBtn=$("skyNow"),note=$("skyNote");
-  let S=0,dpr=1,offset=0,intro=reduce?0:-360,hover=null,pts=[],C={};
-  function colours(){const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
-    C={sky:g("--sky"),line:g("--sky-line"),star:g("--star"),muted:g("--muted"),accent:g("--ember"),green:g("--glacier"),red:g("--red"),body:g("--body"),display:g("--display")}}
-  function size(){dpr=Math.min(devicePixelRatio||1,2);S=cv.clientWidth;cv.width=cv.height=Math.round(S*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
-  function proj(alt,az){const R=S/2-22,r=R*Math.tan((90-alt)/2*RAD),a=az*RAD;return [S/2-r*Math.sin(a),S/2-r*Math.cos(a)]}   // zenith at centre, north up, east left (looking up)
-  function draw(){
-    if(!S)return;
-    const t=Date.now()+(offset+intro)*6e4,d=dayN(t),lst=lstH(d),R=S/2-22,c=S/2;
-    ctx.clearRect(0,0,S,S);ctx.fillStyle=C.sky;ctx.beginPath();ctx.arc(c,c,S/2,0,7);ctx.fill();
-    // altitude rings at 30° and 60°, horizon, cardinal points
-    ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.setLineDash([2,5]);
-    [30,60].forEach(a=>{ctx.beginPath();ctx.arc(c,c,R*Math.tan((90-a)/2*RAD),0,7);ctx.stroke()});
-    ctx.setLineDash([]);ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.stroke();
-    ctx.fillStyle=C.muted;ctx.font=`700 12px ${C.display}`;ctx.textAlign="center";ctx.textBaseline="middle";
-    [["N",0],["E",90],["S",180],["W",270]].forEach(([l,az])=>{const a=az*RAD;ctx.fillText(l,c-(R+11)*Math.sin(a),c-(R+11)*Math.cos(a))});
-    // ecliptic, the yellow dashed line every atlas prints
-    ctx.strokeStyle=C.accent;ctx.globalAlpha=.55;ctx.setLineDash([6,6]);ctx.beginPath();let pen=false;
-    for(let l=0;l<=360;l+=4){const e=ecl2eq(l,0),p=altaz(e[0],e[1],lst);if(p[0]>0){const q=proj(p[0],p[1]);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true}else pen=false}
-    ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
-    // stars
-    pts=STARS.map(s=>{const p=altaz(s[1],s[2],lst);return p[0]>0?{n:s[0],m:s[3],alt:p[0],az:p[1],xy:proj(p[0],p[1])}:null});
-    ctx.strokeStyle=C.line;ctx.lineWidth=1;
-    LINES.forEach(([a,b])=>{const A=pts[IDX[a]],B=pts[IDX[b]];if(A&&B){ctx.beginPath();ctx.moveTo(A.xy[0],A.xy[1]);ctx.lineTo(B.xy[0],B.xy[1]);ctx.stroke()}});
-    ctx.fillStyle=C.star;
-    pts.forEach(p=>{if(!p)return;ctx.beginPath();ctx.arc(p.xy[0],p.xy[1],Math.max(1.1,4.4-p.m*1.05)*(S/520*.5+.5),0,7);ctx.fill()});
-    // Moon
-    const mo=moonEq(d),mp=altaz(mo.eq[0],mo.eq[1],lst);let moonPt=null;
-    if(mp[0]>0){const q=proj(mp[0],mp[1]);moonPt={n:"The Moon",alt:mp[0],az:mp[1],xy:q};drawMoon(ctx,q[0],q[1],9,moonPhase(d),isPaper()?C.accent:C.star,C.line)}
-    // labels: the brightest few, plus whatever is under the pointer
-    ctx.font=`italic 13px ${C.body}`;ctx.textAlign="left";ctx.fillStyle=C.muted;
-    const used=[];pts.forEach(p=>{if(!(p&&p.m<.9&&p!==hover&&p.alt>4))return;const bx=[p.xy[0]+8,p.xy[1]-7,ctx.measureText(p.n).width];
-      if(used.some(u=>Math.abs(u[1]-bx[1])<15&&bx[0]<u[0]+u[2]+6&&u[0]<bx[0]+bx[2]+6))return;used.push(bx);ctx.fillText(p.n,bx[0],bx[1])});
-    if(moonPt&&moonPt!==hover)ctx.fillText("Moon",moonPt.xy[0]+13,moonPt.xy[1]-9);
-    pts.push(moonPt);
-    if(hover){const h=pts.find(p=>p&&p.n===hover.n);if(h){ctx.strokeStyle=C.red;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(h.xy[0],h.xy[1],11,0,7);ctx.stroke();
-      const txt=`${h.n}, ${Math.round(h.alt)}° up in the ${compass(h.az)}`;ctx.font=`italic 14px ${C.body}`;const w=ctx.measureText(txt).width;
-      const tx=Math.min(Math.max(h.xy[0]-w/2,8),S-w-8),ty=h.xy[1]>40?h.xy[1]-24:h.xy[1]+26;
-      ctx.fillStyle=C.sky;ctx.fillRect(tx-5,ty-10,w+10,20);ctx.fillStyle=C.star;ctx.fillText(txt,tx,ty)}}
-    // caption
-    const sun=sunEq(d),sa=altaz(sun.eq[0],sun.eq[1],lst)[0];
-    title.textContent=offset===0?"The sky over Lucknow right now":"The sky over Lucknow, "+fmtDay(t)+" at "+fmtTime(t);
-    nowBtn.hidden=offset===0;
-    note.textContent=sa>-6?"The Sun is up in Lucknow at this moment, so this is the sky hiding behind the daylight. Drag the chart or the slider to turn time.":"Drag the chart or the slider to turn time. The bright stars and the Moon, worked out in your browser for my rooftop in Lucknow, where the telescope lives.";
-  }
-  function setOffset(v){offset=Math.max(-720,Math.min(720,Math.round(v/5)*5));slider.value=offset;draw()}
-  slider.addEventListener("input",()=>{offset=+slider.value;draw()});
-  nowBtn.onclick=()=>setOffset(0);
-  let drag=null;
-  const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,o:offset,moved:false};cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener("pointermove",e=>{
-    if(drag){const dx=e.clientX-drag.x;if(Math.abs(dx)>3)drag.moved=true;if(drag.moved){hover=null;setOffset(drag.o+dx*2);return}}
-    const [x,y]=local(e);let best=null,bd=22;pts.forEach(p=>{if(!p)return;const k=Math.hypot(p.xy[0]-x,p.xy[1]-y);if(k<bd){bd=k;best=p}});
-    if((best&&best.n)!==(hover&&hover.n)){hover=best;draw()}
-  });
-  const end=()=>{drag=null};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-  cv.addEventListener("pointerleave",()=>{if(hover&&!drag){hover=null;draw()}});
-  colours();themeSubs.push(()=>{colours();draw()});
-  size();addEventListener("resize",size);
-  // the one piece of choreography: six hours of sky wheel into place on load
-  if(intro){const t0=performance.now(),dur=1800;(function step(now){const k=Math.min(1,(now-t0)/dur);intro=-360*Math.pow(1-k,3);draw();if(k<1)requestAnimationFrame(step);else{intro=0;draw()}})(t0)}
-  setInterval(()=>{if(!drag&&!document.hidden)draw()},30000);
-  window.__skyTo=setOffset;
-})();
-
-/* ---------- tonight's Moon + what is up right now ---------- */
-(function(){
-  const now=Date.now(),d=dayN(now),ph=moonPhase(d),illum=(1-Math.cos(2*Math.PI*ph))/2,age=ph*29.53;
-  const names=[[.033,"New Moon"],[.22,"Waxing Crescent"],[.28,"First Quarter"],[.47,"Waxing Gibbous"],[.53,"Full Moon"],[.72,"Waning Gibbous"],[.78,"Last Quarter"],[.967,"Waning Crescent"],[1.01,"New Moon"]];
-  $("moonName").textContent=names.find(n=>ph<n[0])[1];
-  $("moonDate").textContent="The Moon on "+fmtDay(now);
-  $("moonInfo").textContent=Math.round(illum*100)+"% lit, "+age.toFixed(1)+" days into its cycle. "+(illum>.15&&illum<.85?"A good night for craters along the shadow line.":illum>=.85?"Bright Moon, so planets beat faint nebulae tonight.":"Dark skies, which is what faint nebulae need.");
-  const mc=$("moon"),mx=mc.getContext("2d");
-  function paintMoon(){const cs=getComputedStyle(document.documentElement);mx.clearRect(0,0,224,224);drawMoon(mx,112,112,108,ph,isPaper()?"#FFFFFF":"#F5F5F2",cs.getPropertyValue("--glass-strong").trim());mx.strokeStyle=cs.getPropertyValue("--glass-edge").trim();mx.lineWidth=2;mx.beginPath();mx.arc(112,112,108,0,7);mx.stroke()}
-  paintMoon();themeSubs.push(paintMoon);
-
-  const T=[["The Moon",null,null,"Craters along the line between light and shadow"],
-           ["Orion Nebula",5.588,-5.39,"A glowing cloud where stars are forming"],
-           ["The Pleiades",3.791,24.11,"A tight cluster of young blue stars"],
-           ["Andromeda Galaxy",.712,41.27,"A faint smudge that is 2.5 million light-years away"],
-           ["Albireo",19.512,27.96,"One star to the eye, a gold and blue pair in the eyepiece"],
-           ["Mizar and Alcor",13.399,54.93,"The double star in the handle of the Big Dipper"]];
+  const age=PH*29.53;
+  $("moonName").textContent=PHASE_NAME;$("moonDate").textContent="The Moon on "+fmtDay(now0);
+  $("moonInfo").textContent=Math.round(ILLUM*100)+"% lit, "+age.toFixed(1)+" days into its cycle. "+(ILLUM>.15&&ILLUM<.85?"A good night for craters along the shadow line.":ILLUM>=.85?"Bright Moon, so planets beat faint nebulae tonight.":"Dark skies, which is what faint nebulae need.");
+  const mx=$("moon").getContext("2d");drawMoon(mx,104,104,100,PH,"#EDEDE8","#1E1E24");
+  const T=[["The Moon",null,null,"Craters along the line between light and shadow"],["Orion Nebula",5.588,-5.39,"A glowing cloud where stars are forming"],["The Pleiades",3.791,24.11,"A tight cluster of young blue stars"],["Andromeda Galaxy",.712,41.27,"A faint smudge 2.5 million light-years away"],["Albireo",19.512,27.96,"One star to the eye, a gold and blue pair in the eyepiece"],["Mizar and Alcor",13.399,54.93,"The double star in the handle of the Big Dipper"]];
   const altAt=(t,ra,dec)=>{const dd=dayN(t);if(ra===null){const m=moonEq(dd).eq;ra=m[0];dec=m[1]}return altaz(ra,dec,lstH(dd))};
   const ul=$("targets");
-  T.map(o=>{const p=altAt(now,o[1],o[2]);let rise=null;
-    if(p[0]<10)for(let m=10;m<=1440;m+=10)if(altAt(now+m*6e4,o[1],o[2])[0]>=10){rise=now+m*6e4;break}
-    return {o,alt:p[0],az:p[1],rise}}).sort((a,b)=>b.alt-a.alt).forEach(r=>{
-    const li=document.createElement("li"),up=r.alt>=10;li.className=up?"up":"down";
-    const b=document.createElement("b"),s=document.createElement("span"),e=document.createElement("em");
-    b.textContent=r.o[0];
+  T.map(o=>{const p=altAt(now0,o[1],o[2]);let rise=null;if(p[0]<10)for(let m=10;m<=1440;m+=10)if(altAt(now0+m*6e4,o[1],o[2])[0]>=10){rise=now0+m*6e4;break}return {o,alt:p[0],az:p[1],rise}})
+   .sort((a,b)=>b.alt-a.alt).forEach(r=>{const li=document.createElement("li"),up=r.alt>=10;li.className=up?"up":"down";
+    const b=document.createElement("b"),s=document.createElement("span"),e=document.createElement("em");b.textContent=r.o[0];
     s.textContent=up?r.o[3]+". Look "+compass(r.az)+".":r.rise?"Too low at the moment. Clears the rooftops around "+fmtTime(r.rise)+".":"Stays too low for the next day.";
-    e.textContent=up?Math.round(r.alt)+"°":"below";
-    li.append(b,e,s);ul.append(li)});
-  const sun=sunEq(d),sa=altaz(sun.eq[0],sun.eq[1],lstH(d))[0];
+    e.textContent=up?Math.round(r.alt)+"°":"below";li.append(b,e,s);ul.append(li)});
+  const sun=sunEq(D0),sa=altaz(sun.eq[0],sun.eq[1],lstH(D0))[0];
   if(sa>-6)$("upNote").textContent="It's daytime in Lucknow as you read this, so these are behind the blue for now. The number is how high each one sits above the horizon.";
 })();
 
-/* ---------- live GitHub repositories ---------- */
+/* live GitHub repositories */
 (function(){
   const ul=$("repos");
   const ago=iso=>{const dd=Math.floor((Date.now()-new Date(iso))/864e5);return dd<1?"today":dd===1?"yesterday":dd<30?dd+" days ago":dd<365?Math.floor(dd/30)+" months ago":Math.floor(dd/365)+" years ago"};
   const fallback=()=>{ul.textContent="";const li=document.createElement("li"),a=document.createElement("a");a.href="https://github.com/shreyanshnshukla";a.target="_blank";a.rel="noopener";a.textContent="See everything on github.com/shreyanshnshukla";li.append(a);ul.append(li)};
   fetch("https://api.github.com/users/shreyanshnshukla/repos?sort=pushed&per_page=12").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-    const rows=list.filter(r=>!r.fork&&!/\.github\.io$/.test(r.name)).slice(0,5);if(!rows.length)return fallback();
-    ul.textContent="";
+    const rows=list.filter(r=>!r.fork&&!/\.github\.io$/.test(r.name)).slice(0,5);if(!rows.length)return fallback();ul.textContent="";
     rows.forEach(r=>{const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("span");
-      a.href=r.html_url;a.target="_blank";a.rel="noopener";a.textContent=r.name;
-      s.textContent=[r.language,"pushed "+ago(r.pushed_at)].filter(Boolean).join(", ");
-      li.append(a,s);if(r.description){const p=document.createElement("p");p.textContent=r.description;li.append(p)}
-      ul.append(li)});
+      a.href=r.html_url;a.target="_blank";a.rel="noopener";a.textContent=r.name;s.textContent=[r.language,"pushed "+ago(r.pushed_at)].filter(Boolean).join(", ");
+      li.append(a,s);if(r.description){const p=document.createElement("p");p.textContent=r.description;li.append(p)}ul.append(li)});
   }).catch(fallback);
 })();
 
-/* ---------- command menu ---------- */
+/* command menu */
 (function(){
   const box=$("cmd"),input=$("cmdIn"),list=$("cmdList");let sel=0,shown=[],last=null;
   const go=id=>()=>{const el=$(id);el&&el.scrollIntoView({behavior:reduce?"auto":"smooth"})};
   const open=u=>()=>window.open(u,"_blank","noopener");
+  const aim=id=>()=>{go("top")();setTimeout(()=>window.__aim&&window.__aim(id),reduce?0:450)};
   const type=w=>()=>[...w].forEach(k=>dispatchEvent(new KeyboardEvent("keydown",{key:k})));
   const CMDS=[
-    ["Things I've built","work projects jevani eatatezz visioncraft",go("work")],
-    ["What you can hire me for","services freelance website app",go("services")],
-    ["Where I work","experience internship phooldan ux club",go("experience")],
-    ["Tonight's Moon and telescope targets","astronomy night sky moon telescope",go("astronomy")],
-    ["Photography","photos gallery pictures",go("photos")],
-    ["Contact","message form talk",go("contact")],
+    ["Things I've built","work projects",go("work")],
+    ["Jevani","clinic saas health founder",go("p-jevani")],
+    ["Avlokan","satellite ml",go("p-avlokan")],
+    ["EatAtEzz","street food map",go("p-eatatezz")],
+    ["Ghost Data, HackerRank #325","agent deletion audit",go("p-ghost")],
+    ["Milestones","achievements awards hackerrank nptel",go("milestones")],
+    ["Photos","devfest vit bhopal stage gallery",go("out-there")],
+    ["What you can hire me for","services freelance",go("services")],
+    ["Where I work","experience phooldan ux club",go("experience")],
+    ["Tonight's Moon and telescope targets","astronomy night sky",go("astronomy")],
+    ["Contact","message email form",go("contact")],
     ["Start a freelance project","hire quote brief",()=>location.href="freelance.html#start"],
-    ["Copy my email address","mail contact",copyMail],
+    ["Copy my email address","mail",copyMail],
     ["Open GitHub","code repos",open("https://github.com/shreyanshnshukla")],
     ["Open LinkedIn","profile cv",open("https://www.linkedin.com/in/shreyansh-nandan-shukla/")],
-    ["Open Instagram","photos",open("https://www.instagram.com/_shreyansh.ns_/")],
-    ["Switch between night and paper chart","theme dark light",()=>setTheme(!isPaper())],
-    ["Turn the sky to six hours from now","star chart time",()=>{go("top")();window.__skyTo(360)}],
-    ["Take a fruit-slicing break","game play fun",()=>window.__fruit()],
+    ["Aim the telescope at Jevani","3d planet",aim("jevani")],
+    ["Aim the telescope at the Moon","3d",aim("moon")],
+    ["Slice some fruit","game play",()=>window.__fruit()],
     ["Feed this page to a black hole","easter egg singularity secret",type("blackhole")]
   ];
   function render(){
@@ -802,14 +772,14 @@ function drawMoon(x,cx,cy,r,ph,lit,dark){
   });
   addEventListener("keydown",e=>{
     if(!e.isTrusted)return;
+    if(!$("gate").hidden)return;
     const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||""));
     if(e.key==="Escape"){if(!box.hidden)hide();else lb.hidden=true;return}
-    if(!$("gate").hidden)return;
     if(((e.key==="k"||e.key==="K")&&(e.metaKey||e.ctrlKey))||(e.key==="/"&&!typing)){e.preventDefault();box.hidden?show():hide()}
   });
 })();
 
-/* ---------- fruit gate: slice six to enter (or skip); replayable from the footer and the jump menu ---------- */
+/* fruit gate: slice six to enter (or skip); replayable from the footer and the jump menu */
 (function(){
   const gate=$("gate"),cv=$("fruit"),ctx=cv.getContext("2d"),GOAL=6,slicedEl=$("sliced");
   let W,H,dpr,fruits=[],halves=[],drops=[],trail=[],score=0,done=false,last=0,spawnT=0,running=false;
@@ -836,7 +806,6 @@ function drawMoon(x,cx,cy,r,ph,lit,dark){
     const g=ctx.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r);g.addColorStop(0,t.skin);g.addColorStop(1,t.skin2);
     ctx.fillStyle=g;ctx.beginPath();if(t.name==="mango")ctx.ellipse(0,0,r*1.1,r*.9,0,0,7);else ctx.arc(0,0,r,0,7);ctx.fill();
     if(t.stripes){ctx.strokeStyle="rgba(15,60,20,.55)";ctx.lineWidth=r*.12;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(i*r*.38,0,r*.12,r*.95,0,0,7);ctx.stroke()}}
-    ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.ellipse(-r*.38,-r*.42,r*.22,r*.12,-.6,0,7);ctx.fill();
     if(t.leaf){ctx.fillStyle="#3DAA4A";ctx.beginPath();ctx.ellipse(r*.25,-r*1.02,r*.32,r*.13,-.5,0,7);ctx.fill();ctx.strokeStyle="#5B3A1A";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-r*.85);ctx.lineTo(0,-r*1.15);ctx.stroke()}
     ctx.restore();
   }
@@ -878,20 +847,219 @@ function drawMoon(x,cx,cy,r,ph,lit,dark){
     for(const d of drops){d.vy+=.25*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.life-=.025*dt;ctx.globalAlpha=Math.max(0,d.life);ctx.fillStyle=d.c;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill()}
     ctx.globalAlpha=1;drops=drops.filter(d=>d.life>0);
     const now=performance.now();trail=trail.filter(p=>now-p.t<160);
-    if(trail.length>1){ctx.lineCap="round";for(let i=1;i<trail.length;i++){const a=i/trail.length;ctx.strokeStyle=`rgba(244,239,223,${a})`;ctx.lineWidth=a*7;ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}}
+    if(trail.length>1){ctx.lineCap="round";for(let i=1;i<trail.length;i++){const a=i/trail.length;ctx.strokeStyle=`rgba(237,237,232,${a})`;ctx.lineWidth=a*7;ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke()}}
     requestAnimationFrame(loop);
   }
   let opener=null,first=true;
   function openGame(){if(running)return;opener=first?null:document.activeElement;
     if(!first){$("skip").textContent="Back to the site";$("gateHint").textContent="Swipe across the fruit to cut it. Six slices wins.";$("gateDone").textContent="Nice slicing.";$("gateTitle").textContent="Fruit break"}
     first=false;fruits=[];halves=[];drops=[];trail=[];score=0;done=false;last=0;spawnT=0;slicedEl.textContent=0;$("goal").textContent=GOAL;
-    gate.classList.remove("won");gate.hidden=false;document.body.classList.add("locked");size();running=true;opener&&$("skip").focus();requestAnimationFrame(loop)}
-  function close(){if(!running)return;running=false;gate.hidden=true;document.body.classList.remove("locked");opener&&opener.focus&&opener.focus()}
+    gate.classList.remove("won");gate.hidden=false;document.body.classList.add("locked");size();running=true;opener&&$("skip").focus();
+    document.dispatchEvent(new Event("gate:opened"));requestAnimationFrame(loop)}
+  function close(){if(!running)return;running=false;gate.hidden=true;document.body.classList.remove("locked");opener&&opener.focus&&opener.focus();
+    document.dispatchEvent(new Event("gate:closed"))}
   $("skip").onclick=close;$("fruitOpen").onclick=openGame;window.__fruit=openGame;
   addEventListener("keydown",e=>{if(running&&(e.key==="Escape"||(e.key==="Enter"&&e.target===document.body)))close()});
-  openGame(); // the site opens behind the game, as before
+  openGame();
 })();
 })();
+</script>
+
+<script type="module">
+/* The 3D scene: my telescope on a rooftop, with my projects orbiting it as planets.
+   Matte materials and plain lighting on purpose: no bloom, no glow, no gloss. */
+import * as THREE from "three";
+
+const host=document.getElementById("orrery"),canvas=document.getElementById("scene"),labelsEl=document.getElementById("labels");
+const roName=document.getElementById("roName"),roText=document.getElementById("roText");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
+const astro=window.__astro||{phase:.5,illum:1,name:"Moon",drawMoon:null};
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"})}
+catch(e){document.body.classList.add("no3d")}
+if(renderer)init();
+
+function init(){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,fine?2:1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();scene.background=new THREE.Color("#060608");
+scene.fog=new THREE.Fog("#060608",26,70);
+const camera=new THREE.PerspectiveCamera(34,1,.1,200);
+const system=new THREE.Group();scene.add(system);          // everything the visitor can spin
+
+/* light: one key, one cool rim, low ambient. No emissive anywhere. */
+scene.add(new THREE.HemisphereLight("#C9CCE0","#0B0B10",.55));
+const key=new THREE.DirectionalLight("#FFF6EA",2.1);key.position.set(6,11,7);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});scene.add(key);
+const rim=new THREE.DirectionalLight("#7E95FF",.6);rim.position.set(-8,3,-6);scene.add(rim);
+
+const matte=(color,rough=.86,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+
+/* rooftop slab */
+const slab=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,.16,64),matte("#17171C",.95));slab.position.y=-.08;slab.receiveShadow=true;system.add(slab);
+const edge=new THREE.Mesh(new THREE.TorusGeometry(1.9,.012,6,128),new THREE.MeshBasicMaterial({color:"#3F6BFF"}));edge.rotation.x=Math.PI/2;system.add(edge);
+
+/* telescope: a matte model of my AstroMaster 70 (navy tube, alt-az tripod) */
+const scope=new THREE.Group();system.add(scope);
+const APEX=new THREE.Vector3(0,1.55,0);
+const white=matte("#2A3552",.55),black=matte("#1C1C20",.75),alu=matte("#9DA0A6",.5,.35);
+for(let i=0;i<3;i++){
+  const a=i/3*Math.PI*2+.4,foot=new THREE.Vector3(Math.cos(a)*.85,0,Math.sin(a)*.85),dir=new THREE.Vector3().subVectors(APEX,foot),len=dir.length();
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.03,.042,len,10),alu);leg.position.copy(foot).addScaledVector(dir,.5);
+  leg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());leg.castShadow=true;scope.add(leg);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),black);tip.position.copy(foot);scope.add(tip);
+}
+const tray=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.03,3),black);tray.position.y=.62;tray.rotation.y=.4;scope.add(tray);
+const head=new THREE.Mesh(new THREE.BoxGeometry(.22,.2,.22),black);head.position.copy(APEX);scope.add(head);
+const yawG=new THREE.Group();yawG.position.copy(APEX).add(new THREE.Vector3(0,.14,0));scope.add(yawG);
+const pitchG=new THREE.Group();yawG.add(pitchG);
+const tubeAt=(geo,mat,z,y=0)=>{const m=new THREE.Mesh(geo,mat);m.rotation.x=Math.PI/2;m.position.set(0,y,z);m.castShadow=true;pitchG.add(m);return m};
+tubeAt(new THREE.CylinderGeometry(.1,.1,1.5,40),white,.2);
+tubeAt(new THREE.CylinderGeometry(.122,.118,.36,40),black,1.08);
+tubeAt(new THREE.CylinderGeometry(.06,.07,.28,20),black,-.66);
+tubeAt(new THREE.CylinderGeometry(.03,.03,.36,12),white,.42,.17);
+tubeAt(new THREE.CylinderGeometry(.04,.03,.08,12),black,.62,.17);
+[-.2,.42].forEach(z=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(.108,.02,8,32),black);ring.position.z=z;pitchG.add(ring)});
+const lens=new THREE.Mesh(new THREE.CircleGeometry(.1,32),matte("#141A33",.4));lens.position.z=1.255;pitchG.add(lens);
+const diag=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.18,12),black);diag.position.set(0,.08,-.82);pitchG.add(diag);
+const mountPlate=new THREE.Mesh(new THREE.BoxGeometry(.06,.18,.3),black);mountPlate.position.set(-.12,-.05,.1);pitchG.add(mountPlate);
+
+/* the Moon, drawn at tonight's real phase */
+const mc=document.createElement("canvas");mc.width=mc.height=256;const mctx=mc.getContext("2d");
+if(astro.drawMoon)astro.drawMoon(mctx,128,128,120,astro.phase,"#E9E8E2","#1C1C22");else{mctx.fillStyle="#E9E8E2";mctx.beginPath();mctx.arc(128,128,120,0,7);mctx.fill()}
+const moonTex=new THREE.CanvasTexture(mc);moonTex.colorSpace=THREE.SRGBColorSpace;
+const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:moonTex,fog:false}));moon.scale.set(2.2,2.2,1);moon.position.set(-9,9.5,-16);scene.add(moon);
+
+/* stars: small, dim, no sparkle */
+{const n=1100,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=45+Math.random()*30,s=Math.sqrt(1-u*u);
+  pos.set([r*s*Math.cos(th),Math.abs(r*u)*.9+2,r*s*Math.sin(th)],i*3)}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:"#C8C8D0",size:.11,sizeAttenuation:true,fog:false,transparent:true,opacity:.75})))}
+
+/* the projects */
+const PLANETS=[
+ {id:"jevani",name:"Jevani",line:"Clinic SaaS and health records on web and Android. Live, with users in testing.",a:2.75,speed:.16,y:1.35,inc:.25,phase:.3,
+  make(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.4,48,32),matte("#D63A3A"));b.castShadow=true;g.add(b);
+    const m=new THREE.Mesh(new THREE.SphereGeometry(.12,24,16),matte("#3E9B5A"));m.castShadow=true;g.add(m);g.userData.tick=t=>{m.position.set(Math.cos(t*1.4)*.7,Math.sin(t*1.4)*.18,Math.sin(t*1.4)*.7)};return g}},
+ {id:"avlokan",name:"Avlokan",line:"Satellite-imagery ML that spots illegal construction, floods and landslides. Being built, starting with Indore.",a:3.75,speed:.12,y:1.7,inc:.4,phase:2.1,
+  make(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.44,48,32),matte("#2F7D73"));b.castShadow=true;g.add(b);
+    const land=new THREE.Mesh(new THREE.SphereGeometry(.445,24,16,0,1.6,.6,1.1),matte("#7A8F5A"));g.add(land);
+    const sat=new THREE.Group(),bus=new THREE.Mesh(new THREE.BoxGeometry(.09,.06,.06),matte("#D9D7D0",.6));sat.add(bus);
+    [-1,1].forEach(s=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.16,.006,.07),matte("#2B3A7A",.7));p.position.x=s*.13;sat.add(p)});g.add(sat);
+    g.userData.tick=t=>{const k=t*2.2;sat.position.set(Math.cos(k)*.72,Math.sin(k)*.32,Math.sin(k)*.72);sat.rotation.y=-k;b.rotation.y=land.rotation.y=t*.4};return g}},
+ {id:"eatatezz",name:"EatAtEzz",line:"A map of the street food stalls people queue for. Being built, launching in Lucknow.",a:4.75,speed:.095,y:1.05,inc:.3,phase:4.2,
+  make(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.38,48,32),matte("#E0457E"));b.castShadow=true;g.add(b);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(.52,.78,64),new THREE.MeshStandardMaterial({color:"#9FD84A",roughness:.9,side:THREE.DoubleSide}));ring.rotation.x=Math.PI/2.3;g.add(ring);return g}},
+ {id:"ghost",name:"Ghost Data",line:"A deletion-audit agent. Ranked #325 of 4,094 in HackerRank Orchestrate.",a:5.3,speed:.075,y:2.2,inc:.5,phase:1.1,
+  make(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,1),new THREE.MeshStandardMaterial({color:"#8C8FA3",roughness:.9,flatShading:true}));b.castShadow=true;g.add(b);
+    const shell=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.52,1)),new THREE.LineBasicMaterial({color:"#8C8FA3",transparent:true,opacity:.35}));g.add(shell);
+    g.userData.tick=t=>{shell.rotation.y=t*.3;shell.rotation.x=t*.17};return g}},
+ {id:"sopi",name:"SopiAi",line:"A voice-controlled desktop agent that runs my laptop and sends WhatsApp messages on command.",a:6.0,speed:.06,y:1.5,inc:.35,phase:3.3,
+  make(){const g=new THREE.Group(),n=520,pos=new Float32Array(n*3),base=new Float32Array(n*3);
+    for(let i=0;i<n;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=.42*(.85+Math.random()*.15),s=Math.sqrt(1-u*u);base.set([r*s*Math.cos(th),r*u,r*s*Math.sin(th)],i*3)}
+    pos.set(base);const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    g.add(new THREE.Points(geo,new THREE.PointsMaterial({color:"#B8C4F0",size:.035,sizeAttenuation:true})));
+    g.userData.tick=t=>{const a=geo.attributes.position.array;for(let i=0;i<n;i++){const k=1+.08*Math.sin(t*2.2+i*.37);a[i*3]=base[i*3]*k;a[i*3+1]=base[i*3+1]*k;a[i*3+2]=base[i*3+2]*k}geo.attributes.position.needsUpdate=true};return g}}
+];
+const hitMat=new THREE.MeshBasicMaterial({visible:false}),hits=[];
+PLANETS.forEach(p=>{
+  p.obj=p.make();system.add(p.obj);
+  const hit=new THREE.Mesh(new THREE.SphereGeometry(.78,12,8),hitMat);hit.userData.planet=p;p.obj.add(hit);hits.push(hit);
+  const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*p.a,p.y+Math.sin(a)*p.inc,Math.sin(a)*p.a))}
+  p.orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:"#EDEDE8",transparent:true,opacity:.13}));system.add(p.orbit);
+  const b=document.createElement("button");b.type="button";b.className="plabel";b.textContent=p.name;b.setAttribute("aria-label",p.name+": read about this project");
+  b.addEventListener("pointerenter",()=>setFocus(p));b.addEventListener("pointerleave",()=>setFocus(null));
+  b.addEventListener("focus",()=>setFocus(p));b.addEventListener("blur",()=>setFocus(null));
+  b.addEventListener("click",()=>openProject(p));labelsEl.append(b);p.label=b;
+});
+const moonLabel=document.createElement("button");moonLabel.type="button";moonLabel.className="plabel";moonLabel.textContent="Tonight's Moon";
+moonLabel.addEventListener("click",()=>document.getElementById("astronomy").scrollIntoView({behavior:reduce?"auto":"smooth"}));
+moonLabel.addEventListener("pointerenter",()=>setFocus("moon"));moonLabel.addEventListener("pointerleave",()=>setFocus(null));labelsEl.append(moonLabel);
+
+/* state */
+let W=1,H=1,focus=null,pinned=null,spin=0,spinV=0,orbitT=0,intro=reduce?1:0,introStarted=false,px=0,py=0,camPX=0,camPY=0,aimYaw=0,aimPitch=.5;
+const tmp=new THREE.Vector3(),pivot=new THREE.Vector3(),scl=new THREE.Vector3();
+function setFocus(p){focus=p||pinned;refreshReadout()}
+function refreshReadout(){
+  const f=focus;PLANETS.forEach(p=>{p.label.classList.toggle("on",p===f);p.orbit.material.opacity=p===f?.4:.13});moonLabel.classList.toggle("on",f==="moon");
+  if(!f||f==="moon"){roName.textContent="Tonight's Moon";roText.textContent=astro.name+", "+Math.round(astro.illum*100)+"% lit. Hover or tap a planet to point the telescope at a project."}
+  else{roName.textContent=f.name;roText.textContent=f.line+" Click to read more."}
+}
+function openProject(p){document.getElementById("p-"+p.id).scrollIntoView({behavior:reduce?"auto":"smooth"})}
+window.__aim=id=>{pinned=id==="moon"?"moon":PLANETS.find(p=>p.id===id)||null;setFocus(pinned);setTimeout(()=>{pinned=null;setFocus(null)},4000)};
+refreshReadout();
+
+/* layout: on wide screens the system sits to the right of the name */
+function resize(){
+  W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
+  const wide=W>1000;camera.fov=wide?32:W>600?40:48;
+  camera.setViewOffset(W,H,wide?-W*.2:0,wide?H*.08:-H*.06,W,H);camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);resize();
+
+/* input: hover/tap a planet; drag sideways to spin; the camera leans with the pointer */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+let drag=null;
+function pickAt(cx,cy){const r=canvas.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(hits,false)[0];return h?h.object.userData.planet:null}
+canvas.addEventListener("pointermove",e=>{
+  const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;
+  if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;if(Math.abs(e.clientX-drag.x0)>4)drag.moved=true;spinV=dx*.0045;spin+=spinV;return}
+  if(e.pointerType==="mouse"){const p=pickAt(e.clientX,e.clientY);if(p!==focus&&!(p===null&&focus===pinned))setFocus(p);canvas.style.cursor=p?"pointer":""}
+});
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,x0:e.clientX,moved:false}});
+addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved&&e.target===canvas){const p=pickAt(e.clientX,e.clientY);
+  if(p){if(e.pointerType!=="mouse"&&pinned!==p){pinned=p;setFocus(p);return}openProject(p)}else{pinned=null;setFocus(null)}}});
+canvas.addEventListener("pointerleave",()=>{px=py=0;if(!drag)setFocus(null)});
+
+/* render only when it can be seen */
+let visible=true,gateUp=!document.getElementById("gate").hidden,running=false,last=0;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()},{threshold:0}).observe(host);
+document.addEventListener("visibilitychange",kick);
+document.addEventListener("gate:opened",()=>{gateUp=true});
+document.addEventListener("gate:closed",()=>{gateUp=false;introStarted=true;kick()});
+if(!gateUp)introStarted=true;
+function kick(){if(!running&&visible&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame)}}
+
+const ease=k=>1-Math.pow(1-k,3);
+const wrapA=d=>((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+function frame(now){
+  if(!visible||document.hidden){running=false;return}
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(introStarted&&intro<1)intro=Math.min(1,intro+dt/2.4);
+  const e=ease(intro);
+  if(!drag){spinV*=.94;spin+=spinV;if(!reduce&&!gateUp)spin+=dt*.02}
+  system.rotation.y=spin;
+  const slow=focus&&focus!=="moon"?.15:1;
+  if(!reduce&&!gateUp)orbitT+=dt*slow;
+  const t=now/1000;
+  PLANETS.forEach(p=>{const ang=p.phase+orbitT*p.speed,a=p.a*(.35+.65*e);
+    p.obj.position.set(Math.cos(ang)*a,p.y*(.4+.6*e)+Math.sin(ang)*p.inc,Math.sin(ang)*a);
+    if(!reduce)p.obj.rotation.y+=dt*.25;p.obj.userData.tick&&p.obj.userData.tick(reduce?0:t);
+    const s=(focus===p?1.18:1)*(.4+.6*e);p.obj.scale.lerp(scl.set(s,s,s),.15)});
+  /* camera: dolly in after the gate, lean with the pointer */
+  camPX+=(px-camPX)*.05;camPY+=(py-camPY)*.05;
+  const dist=(W>1000?21:W>600?20:15.5)+18*(1-e),az=-.55+camPX*.35,el=.5-camPY*.12+(1-e)*.3;
+  camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1.2,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(0,1.45,0);
+  /* aim the telescope: at the focused planet, otherwise at the Moon */
+  yawG.getWorldPosition(pivot);
+  if(focus&&focus!=="moon")focus.obj.getWorldPosition(tmp);else tmp.copy(moon.position);
+  tmp.sub(pivot);
+  const wantYaw=Math.atan2(tmp.x,tmp.z)-system.rotation.y,wantPitch=Math.max(-.35,Math.min(1.25,Math.atan2(tmp.y,Math.hypot(tmp.x,tmp.z))));
+  const k=reduce?1:Math.min(1,dt*4);aimYaw+=wrapA(wantYaw-aimYaw)*k;aimPitch+=(wantPitch-aimPitch)*k;
+  yawG.rotation.y=aimYaw;pitchG.rotation.x=-aimPitch;
+  renderer.render(scene,camera);
+  /* labels follow their planets */
+  const place=(el,obj,dy)=>{obj.getWorldPosition(tmp);tmp.y+=dy;tmp.project(camera);
+    const x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H,off=tmp.z>1||x<-50||x>W+50||y<-20||y>H+20;
+    el.style.visibility=off?"hidden":"";el.style.transform=`translate(${(x+14).toFixed(1)}px,${(y-12).toFixed(1)}px)`;el.style.opacity=intro>.6?1:0};
+  PLANETS.forEach(p=>place(p.label,p.obj,.55));place(moonLabel,moon,-.2);
+  requestAnimationFrame(frame);
+}
+kick();
+}
 </script>
 
 <script src="forms.js" defer></script>
