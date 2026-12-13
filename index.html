@@ -60,7 +60,7 @@ p{margin:0}
 kbd{font-family:var(--display);font-size:.78rem;font-weight:700;border:1px solid var(--glass-edge);border-radius:4px;padding:1px 6px}
 
 /* nav */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,6,8,.94);border-bottom:1px solid var(--line)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,6,8,.985);border-bottom:1px solid var(--line)}
 main{padding-top:61px}
 .navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;position:relative}
 .logo{font-family:var(--display);font-weight:800;font-stretch:120%;font-size:1rem;text-decoration:none;white-space:nowrap}
@@ -73,8 +73,8 @@ main{padding-top:61px}
 .burger{display:none}
 
 /* hero: the 3D scene */
-.hero{position:relative;height:calc(100svh - 61px);min-height:600px;max-height:980px;overflow:hidden;border-bottom:1px solid var(--line)}
-#orrery{position:absolute;inset:0}
+.hero{position:relative;height:calc(100svh - 61px);min-height:600px;max-height:980px;overflow:hidden;pointer-events:none}
+#orrery{position:fixed;inset:0;z-index:0;transition:opacity .45s ease}
 #orrery canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #orrery canvas:active{cursor:grabbing}
 .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -90,7 +90,7 @@ main{padding-top:61px}
 .status{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--muted)}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
-.readout{position:absolute;right:max(20px,calc((100vw - 1200px)/2 + 20px));bottom:44px;z-index:2;width:290px;background:rgba(6,6,8,.78);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.readout{pointer-events:auto;position:absolute;right:max(20px,calc((100vw - 1200px)/2 + 20px));bottom:44px;z-index:2;width:290px;background:rgba(6,6,8,.78);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
 .readout b{display:block;font-family:var(--display);font-stretch:85%;font-size:1.15rem;margin-top:2px}
 .readout p{font-size:.95rem;color:var(--muted);line-height:1.45;margin-top:4px}
 .readout .tip{margin-top:10px;font-size:.85rem}
@@ -245,8 +245,7 @@ footer .linkbtn{color:var(--fg)}
   .navlinks a{display:block;padding:10px 0}
   .burger{display:inline-flex}
   .iconbtn .wide{display:none}
-  .hero{height:auto;min-height:0;max-height:none}
-  #orrery{position:relative;height:58svh;min-height:340px}
+  .hero{height:auto;min-height:0;max-height:none;padding-top:52svh}
   .hero-copy{position:static;padding-block:8px 48px}
   .prints{grid-template-columns:minmax(0,1fr)}
   .services,.minor,.numbers{grid-template-columns:minmax(0,1fr)}
@@ -263,6 +262,45 @@ footer .linkbtn{color:var(--fg)}
   html{scroll-behavior:auto}
 }
 
+
+/* flythrough: on wide screens each project gets a screen of its own, text left, its planet right */
+@media (min-width:1001px){
+  .proj{grid-template-columns:minmax(0,1fr);max-width:600px;gap:20px;min-height:86vh;align-content:center;border-top:0;padding-block:56px}
+  .proj .what{margin-top:4px}
+}
+.proj .links .btn{cursor:pointer}
+
+/* case study panel */
+body.case-open{overflow:hidden}
+main{transition:opacity .35s}
+body.case-open main{opacity:0;pointer-events:none}
+body.case-open .doom,body.case-open .msg-fab{display:none!important}
+.case{position:fixed;top:61px;left:0;bottom:0;width:min(600px,48vw);z-index:60;background:rgba(6,6,8,.985);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.case.open{transform:none}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:14px 20px;background:#060608;border-bottom:1px solid var(--line)}
+.case-in{padding:28px 40px 64px}
+.case h2{font-size:clamp(2.6rem,5vw,4rem);font-stretch:66%;margin-top:4px}
+.case-tag{font-style:italic;color:var(--muted);font-size:1.15rem;margin-top:6px}
+.case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px;padding:16px 0;border-block:1px solid var(--line)}
+.case-facts dt{color:var(--muted);font-size:.85rem}
+.case-facts dd{margin:2px 0 0;font-family:var(--display);font-stretch:88%;font-weight:700;font-size:.95rem;line-height:1.3}
+.case h3{font-size:1.2rem;margin:34px 0 10px}
+.case ul,.case ol{margin:0;padding-left:1.15em;display:grid;gap:8px}
+.case li::marker{color:var(--muted)}
+.case .decisions li b{font-family:var(--display);font-stretch:90%;font-weight:700}
+.dia{width:100%;height:auto;display:block;margin-top:4px}
+.dia rect{fill:#111115;stroke:rgba(237,237,232,.3);stroke-width:1}
+.dia line{stroke:#9A9AA4;stroke-width:1.2}
+.dia .nt{fill:#EDEDE8;font:700 13.5px var(--display);font-stretch:90%}
+.dia .ns{fill:#9A9AA4;font:400 11.5px var(--body)}
+.dia .el{fill:#9A9AA4;font:italic 11.5px var(--body);paint-order:stroke;stroke:#060608;stroke-width:5px}
+.case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+@media (max-width:1000px){
+  .case{top:auto;height:66svh;width:100%;border-right:0;border-top:1px solid var(--line);transform:translateY(102%)}
+  .case.open{transform:none}
+  .case-in{padding:20px 22px 48px}
+  .case-facts{grid-template-columns:minmax(0,1fr);gap:8px}
+}
 /* the floating buttons added by forms.js and singularity.js: flat, no icon, no glow */
 .doom{border-radius:4px!important;border:1px solid var(--glass-edge)!important;background:var(--bg-2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;color:var(--fg)!important;font-family:var(--display)!important;letter-spacing:0!important;text-transform:none!important;padding:8px 14px!important;animation:none!important}
 .doom .core{display:none!important}
@@ -298,10 +336,6 @@ footer .linkbtn{color:var(--fg)}
 
 <main id="top">
   <header class="hero">
-    <div id="orrery">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="labels" id="labels"></div>
-    </div>
     <div class="hero-copy">
       <div class="wrap"><div class="col" id="heroText">
         <h1 aria-label="Shreyansh Nandan Shukla"><span class="fit">Shreyansh</span><span class="fit">Nandan Shukla</span></h1>
@@ -326,7 +360,7 @@ footer .linkbtn{color:var(--fg)}
     <div class="wrap">
       <div class="sec-head">
         <h2>Things I've built</h2>
-        <p>Products with real users, real constraints and decisions I had to defend. The planets above are these projects; the telescope is mine.</p>
+        <p>Products with real users, real constraints and decisions I had to defend. Keep scrolling: the camera flies to each project's planet, and every case study opens up the architecture.</p>
       </div>
 
       <article class="proj" id="p-jevani">
@@ -334,7 +368,7 @@ footer .linkbtn{color:var(--fg)}
           <h3>Jevani</h3>
           <p class="what">Healthcare, made simple</p>
           <p class="state live"><i></i>Live, with users in testing. I'm the founder.</p>
-          <div class="links"><a class="btn ghost sm" href="https://jevani-app.netlify.app" target="_blank" rel="noopener">Open the live app</a></div>
+          <div class="links"><button class="btn primary sm" type="button" data-case="jevani">Read the case study</button><a class="btn ghost sm" href="https://jevani-app.netlify.app" target="_blank" rel="noopener">Open the live app</a></div>
         </div>
         <div class="proj-r">
           <p>A health platform for users, doctors and clinics. Users book appointments, keep their records in one place and carry an emergency card. Clinics run their front desk on it as a subscription.</p>
@@ -359,6 +393,7 @@ footer .linkbtn{color:var(--fg)}
           <h3>Avlokan</h3>
           <p class="what">Divya Drishti for every city</p>
           <p class="state build"><i></i>Being built. Starting with Indore.</p>
+          <div class="links"><button class="btn primary sm" type="button" data-case="avlokan">Read the case study</button></div>
         </div>
         <div class="proj-r">
           <p>Machine learning on satellite imagery to spot illegal construction, including in remote areas nobody visits, and to flag flood and landslide risk. Findings land in an admin panel with guidance for each area, and alerts go to the officials responsible.</p>
@@ -371,6 +406,7 @@ footer .linkbtn{color:var(--fg)}
           <h3>EatAtEzz</h3>
           <p class="what">Easy to find out what to eat</p>
           <p class="state build"><i></i>Being built. Launching in Lucknow.</p>
+          <div class="links"><button class="btn primary sm" type="button" data-case="eatatezz">Read the case study</button></div>
         </div>
         <div class="proj-r">
           <p>A map of the street food stalls people actually queue for. Anyone can find and review vendors, vendors claim their own listing, and food bloggers publish Food Playlists.</p>
@@ -402,6 +438,7 @@ footer .linkbtn{color:var(--fg)}
           <h3>SopiAi</h3>
           <p class="what">A voice-controlled desktop agent</p>
           <p class="state"><i></i>Personal project. Code is private.</p>
+          <div class="links"><button class="btn primary sm" type="button" data-case="sopi">Read the case study</button></div>
         </div>
         <div class="proj-r">
           <p>Sopi runs on my laptop and takes spoken commands: opening and controlling apps, and sending WhatsApp messages to my contacts by voice. The interface is a slow particle field that reacts while it listens.</p>
@@ -594,6 +631,14 @@ footer .linkbtn{color:var(--fg)}
 </div></footer>
 
 <canvas id="fabric" aria-hidden="true"></canvas>
+<div id="orrery">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="labels" id="labels"></div>
+</div>
+<aside class="case" id="case" role="dialog" aria-modal="false" aria-labelledby="caseTitle" hidden>
+  <div class="case-bar"><button class="btn ghost sm" id="caseClose" type="button">Close case study</button></div>
+  <div class="case-in" id="caseBody"></div>
+</aside>
 <div class="toast" id="toast" role="status"></div>
 <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""><button type="button" id="lbClose">Close</button></div>
 
@@ -741,6 +786,10 @@ window.__astro={phase:PH,illum:ILLUM,name:PHASE_NAME,drawMoon};
     ["Avlokan","satellite ml",go("p-avlokan")],
     ["EatAtEzz","street food map",go("p-eatatezz")],
     ["Ghost Data, HackerRank #325","agent deletion audit",go("p-ghost")],
+    ["Case study: Jevani","architecture decisions clinic",()=>window.__case&&window.__case("jevani")],
+    ["Case study: Avlokan","architecture satellite",()=>window.__case&&window.__case("avlokan")],
+    ["Case study: EatAtEzz","architecture food",()=>window.__case&&window.__case("eatatezz")],
+    ["Case study: SopiAi","architecture voice agent",()=>window.__case&&window.__case("sopi")],
     ["Milestones","achievements awards hackerrank nptel",go("milestones")],
     ["Photos","devfest vit bhopal stage gallery",go("out-there")],
     ["What you can hire me for","services freelance",go("services")],
@@ -1015,77 +1064,121 @@ function openProject(p){document.getElementById("p-"+p.id).scrollIntoView({behav
 window.__aim=id=>{pinned=id==="moon"?"moon":PLANETS.find(p=>p.id===id)||null;setFocus(pinned);setTimeout(()=>{pinned=null;setFocus(null)},4000)};
 refreshReadout();
 
-/* layout: on wide screens the system sits to the right of the name */
-function resize(){
-  W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
-  const wide=W>1000;camera.fov=wide?32:W>600?40:48;
-  camera.setViewOffset(W,H,wide?-W*.2:0,wide?H*.03:-H*.06,W,H);camera.updateProjectionMatrix();
+/* camera modes
+   hero    : the whole system beside the name
+   project : scrolling through Work flies to each project's planet
+   case    : a case study is open; the camera sits close to that planet
+   away    : past the projects the scene fades out and stops drawing */
+const SECTIONS=PLANETS.map(p=>({p,el:document.getElementById("p-"+p.id)})).filter(s=>s.el);
+const heroEl=document.querySelector(".hero");
+let mode="hero",active=null,caseP=null,alpha=1,rockVis=1,offX=0,offY=0,camReady=false;
+const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(0,1.45,0),wantPos=new THREE.Vector3(),wantLook=new THREE.Vector3(),outward=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+function resize(){W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W>1000?32:W>600?40:48;camera.updateProjectionMatrix();kick()}
+function pickMode(){
+  if(caseP){mode="case";active=caseP;return}
+  const vh=innerHeight;
+  if(heroEl.getBoundingClientRect().bottom>vh*.45){mode="hero";active=null;return}
+  let best=null,bw=0;
+  for(const s of SECTIONS){const r=s.el.getBoundingClientRect(),c=(r.top+r.bottom)/2,w=1-Math.abs(c-vh*.5)/(vh*.5+r.height*.5);if(w>bw){bw=w;best=s.p}}
+  if(best&&bw>.05){mode="project";active=best}else{mode="away";active=null}
 }
-new ResizeObserver(resize).observe(host);resize();
+document.addEventListener("case:open",e=>{caseP=PLANETS.find(p=>p.id===e.detail)||null;kick()});
+document.addEventListener("case:close",()=>{caseP=null;kick()});
 
-/* input: hover/tap a planet; drag sideways to spin; the camera leans with the pointer */
+/* input: hover/tap a planet; drag sideways to spin; the camera leans with the pointer (hero only) */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 let drag=null;
 function pickAt(cx,cy){const r=canvas.getBoundingClientRect();ndc.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(hits,false)[0];return h?h.object.userData.planet:null}
 canvas.addEventListener("pointermove",e=>{
+  if(mode!=="hero")return;
   const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;
   if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;if(Math.abs(e.clientX-drag.x0)>4)drag.moved=true;spinV=dx*.0045;spin+=spinV;return}
   if(e.pointerType==="mouse"){const p=pickAt(e.clientX,e.clientY);if(p!==focus&&!(p===null&&focus===pinned))setFocus(p);canvas.style.cursor=p?"pointer":""}
 });
-canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,x0:e.clientX,moved:false}});
+canvas.addEventListener("pointerdown",e=>{if(mode==="hero")drag={x:e.clientX,x0:e.clientX,moved:false}});
 addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved&&e.target===canvas){const p=pickAt(e.clientX,e.clientY);
   if(p){if(e.pointerType!=="mouse"&&pinned!==p){pinned=p;setFocus(p);return}openProject(p)}else{pinned=null;setFocus(null)}}});
 canvas.addEventListener("pointerleave",()=>{px=py=0;if(!drag)setFocus(null)});
 
-/* render only when it can be seen */
-let visible=true,gateUp=!document.getElementById("gate").hidden,running=false,last=0;
-new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()},{threshold:0}).observe(host);
+/* draw only while something can be seen */
+let gateUp=!document.getElementById("gate").hidden,running=false,last=0;
 document.addEventListener("visibilitychange",kick);addEventListener("scroll",kick,{passive:true});
 document.addEventListener("gate:opened",()=>{gateUp=true});
 document.addEventListener("gate:closed",()=>{gateUp=false;introStarted=true;kick()});
 if(!gateUp)introStarted=true;
-function kick(){if(!running&&visible&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame)}}
+function kick(){if(!running&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(frame)}}
 
+new ResizeObserver(resize).observe(host);resize();
 const ease=k=>1-Math.pow(1-k,3);
 const wrapA=d=>((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 function frame(now){
-  if(!visible||document.hidden){running=false;return}
+  if(document.hidden){running=false;return}
   const dt=Math.min(.05,(now-last)/1000);last=now;
+  pickMode();
+  const wide=W>1000;
+  /* fade: full in the hero and on cases; dimmer behind project text on small screens; gone past the projects */
+  const wantA=mode==="away"?0:(mode==="project"&&!wide?.4:1);
+  alpha+=(wantA-alpha)*(reduce?1:Math.min(1,dt*4));
+  host.style.opacity=alpha.toFixed(3);
+  if(wantA===0&&alpha<.01){host.style.opacity="0";running=false;return}
+  labelsEl.style.opacity=mode==="hero"?1:0;labelsEl.style.visibility=mode==="hero"?"":"hidden";
+
   if(introStarted&&intro<1)intro=Math.min(1,intro+dt/2.4);
   const e=ease(intro);
-  if(!drag){spinV*=.94;spin+=spinV;if(!reduce&&!gateUp)spin+=dt*.02}
+  if(!drag){spinV*=.94;spin+=spinV;if(!reduce&&!gateUp&&mode==="hero")spin+=dt*.02}
   system.rotation.y=spin;
-  const slow=focus&&focus!=="moon"?.15:1;
+  const aim=mode==="hero"?focus:active;
+  const slow=mode!=="hero"?.06:(focus&&focus!=="moon"?.15:1);
   if(!reduce&&!gateUp)orbitT+=dt*slow;
   const t=now/1000;
   PLANETS.forEach(p=>{const ang=p.phase+orbitT*p.speed,a=p.a*(.35+.65*e);
     p.obj.position.set(Math.cos(ang)*a,p.y*(.4+.6*e)+Math.sin(ang)*p.inc,Math.sin(ang)*a);
     if(!reduce)p.obj.rotation.y+=dt*.25;p.obj.userData.tick&&p.obj.userData.tick(reduce?0:t);
-    const s=(focus===p?1.18:1)*(.4+.6*e);p.obj.scale.lerp(scl.set(s,s,s),.15)});
+    const s=(aim===p?(mode==="hero"?1.18:1):(mode==="project"?.001:1))*(.4+.6*e);p.obj.scale.lerp(scl.set(s,s,s),mode==="hero"?.15:.08);
+    p.orbit.material.opacity=aim===p?.4:.13});
+  rockVis+=((mode==="hero"?1:0)-rockVis)*(reduce?1:Math.min(1,dt*3));
   for(let i=0;i<ROCKS;i++){const r=rockData[i];if(!reduce&&!gateUp)r.ang+=dt*r.sp*slow;const a=r.a*(.35+.65*e);
-    rockP.set(Math.cos(r.ang)*a,1.35*(.4+.6*e)+r.y,Math.sin(r.ang)*a);rockE.set(r.rx+t*.3,r.ry+t*.2,0);rockQ.setFromEuler(rockE);const ss=r.s*(.4+.6*e);rockS.set(ss,ss*.8,ss);
+    rockP.set(Math.cos(r.ang)*a,1.35*(.4+.6*e)+r.y,Math.sin(r.ang)*a);rockE.set(r.rx+t*.3,r.ry+t*.2,0);rockQ.setFromEuler(rockE);const ss=r.s*(.4+.6*e)*rockVis+1e-4;rockS.set(ss,ss*.8,ss);
     rockM.compose(rockP,rockQ,rockS);rocks.setMatrixAt(i,rockM)}
   rocks.instanceMatrix.needsUpdate=true;giant.children[0].rotation.y=t*.02;
-  /* camera: dolly in after the gate, lean with the pointer */
-  camPX+=(px-camPX)*.05;camPY+=(py-camPY)*.05;
-  const sc=Math.min(1,Math.max(0,scrollY/Math.max(1,H)));
-  const dist=(W>1000?21:W>600?20:15.5)+18*(1-e)+sc*5,az=-.55+camPX*.35-sc*.5,el=.5-camPY*.12+(1-e)*.3+sc*.45;
-  camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1.2,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(0,1.45,0);
-  /* aim the telescope: at the focused planet, otherwise at the Moon */
+
+  /* where the camera wants to be */
+  let tX,tY;
+  if(mode==="hero"){
+    camPX+=(px-camPX)*.05;camPY+=(py-camPY)*.05;
+    const dist=(wide?21:W>600?20:15.5)+18*(1-e),az=-.55+camPX*.35,el=.5-camPY*.12+(1-e)*.3;
+    wantPos.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1.2,Math.cos(az)*Math.cos(el)*dist);wantLook.set(0,1.45,0);
+    tX=wide?-W*.2:0;tY=wide?H*.03:H*.2;
+  }else if(active){
+    active.obj.getWorldPosition(tmp);
+    outward.set(tmp.x,0,tmp.z).normalize().applyAxisAngle(UP,.6);
+    const close=mode==="case"?3.4:4.6;
+    wantPos.copy(tmp).addScaledVector(outward,close).add(scl.set(0,mode==="case"?.9:1.4,0));wantLook.copy(tmp);
+    tX=wide?-W*(mode==="case"?.26:.2):0;tY=wide?0:H*(mode==="case"?.3:.22);
+  }else{tX=offX;tY=offY}
+  const ck=reduce||!camReady?1:1-Math.exp(-dt*(mode==="hero"?6:2.4));
+  if(mode!=="away"){camPos.lerp(wantPos,ck);camLook.lerp(wantLook,ck);camReady=true}
+  offX+=(tX-offX)*ck;offY+=(tY-offY)*ck;
+  camera.setViewOffset(W,H,offX,offY,W,H);camera.updateProjectionMatrix();
+  camera.position.copy(camPos);camera.lookAt(camLook);
+
   /* the giant keeps a fixed spot in the frame, far behind everything */
-  gDir.set(W>1000?.55:.62,W>1000?.6:.78,.5).unproject(camera).sub(camera.position).normalize();giant.position.copy(camera.position).addScaledVector(gDir,W>1000?50:58);giant.scale.setScalar(W>1000?.5:1);
+  gDir.set(wide?.55:.62,wide?.6:.78,.5).unproject(camera).sub(camera.position).normalize();giant.position.copy(camera.position).addScaledVector(gDir,wide?50:58);giant.scale.setScalar(wide?.5:1);
+  /* aim the telescope: at the project in view, the planet under the pointer, or the Moon */
   yawG.getWorldPosition(pivot);
-  if(focus&&focus!=="moon")focus.obj.getWorldPosition(tmp);else tmp.copy(moon.position);
+  if(aim&&aim!=="moon")aim.obj.getWorldPosition(tmp);else tmp.copy(moon.position);
   tmp.sub(pivot);
   const wantYaw=Math.atan2(tmp.x,tmp.z)-system.rotation.y,wantPitch=Math.max(-.35,Math.min(1.25,Math.atan2(tmp.y,Math.hypot(tmp.x,tmp.z))));
   const k=reduce?1:Math.min(1,dt*4);aimYaw+=wrapA(wantYaw-aimYaw)*k;aimPitch+=(wantPitch-aimPitch)*k;
   yawG.rotation.y=aimYaw;pitchG.rotation.x=-aimPitch;
   renderer.render(scene,camera);
   /* labels follow their planets */
-  const place=(el,obj,dy)=>{obj.getWorldPosition(tmp);tmp.y+=dy;tmp.project(camera);
-    const x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H,off=tmp.z>1||x<-50||x>W+50||y<-20||y>H+20;
-    el.style.visibility=off?"hidden":"";el.style.transform=`translate(${(x+14).toFixed(1)}px,${(y-12).toFixed(1)}px)`;el.style.opacity=intro>.6?1:0};
-  PLANETS.forEach(p=>place(p.label,p.obj,.55));place(moonLabel,moon,-.2);
+  if(mode==="hero"){
+    const place=(el,obj,dy)=>{obj.getWorldPosition(tmp);tmp.y+=dy;tmp.project(camera);
+      const x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H,off=tmp.z>1||x<-50||x>W+50||y<-20||y>H+20;
+      el.style.visibility=off?"hidden":"";el.style.transform=`translate(${(x+14).toFixed(1)}px,${(y-12).toFixed(1)}px)`;el.style.opacity=intro>.6?1:0};
+    PLANETS.forEach(p=>place(p.label,p.obj,.55));place(moonLabel,moon,-.2);
+  }
   requestAnimationFrame(frame);
 }
 kick();
@@ -1093,6 +1186,7 @@ kick();
 </script>
 
 <script type="module" src="fabric.js"></script>
+<script src="cases.js" defer></script>
 <script src="forms.js" defer></script>
 <script src="singularity.js" defer></script>
 </body>
