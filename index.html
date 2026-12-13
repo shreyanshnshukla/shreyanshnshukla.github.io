@@ -75,7 +75,8 @@ nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px 
 .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .plabel{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--glass-edge);background:rgba(6,6,8,.72);border-radius:4px;padding:3px 9px;font-family:var(--display);font-stretch:88%;font-weight:700;font-size:.82rem;white-space:nowrap;will-change:transform}
 .plabel:hover,.plabel.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding-bottom:44px}
+.hero-copy{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding-block:40px 56px}
+.hero-copy > .wrap{width:100%}
 .hero-copy .col{max-width:min(600px,52%);pointer-events:auto}
 .hero h1{font-weight:900;font-stretch:72%;line-height:.86;letter-spacing:-.015em}
 .fit{display:block;white-space:nowrap;font-size:clamp(3rem,9vw,7rem);width:max-content}
@@ -996,7 +997,7 @@ refreshReadout();
 function resize(){
   W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;
   const wide=W>1000;camera.fov=wide?32:W>600?40:48;
-  camera.setViewOffset(W,H,wide?-W*.2:0,wide?H*.08:-H*.06,W,H);camera.updateProjectionMatrix();
+  camera.setViewOffset(W,H,wide?-W*.2:0,wide?H*.03:-H*.06,W,H);camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(host);resize();
 
