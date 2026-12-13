@@ -31,8 +31,12 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
+html{background:#060608}
+#fabric{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+main p,main li,main h2,main h3,main dt,main dd,main time,main b,footer span{text-shadow:0 1px 6px #060608,0 0 2px #060608}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65;overflow-x:hidden}
+body{background:transparent;color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65;overflow-x:hidden}
 body.locked{overflow:hidden}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 img{max-width:100%;display:block}
@@ -56,7 +60,8 @@ p{margin:0}
 kbd{font-family:var(--display);font-size:.78rem;font-weight:700;border:1px solid var(--glass-edge);border-radius:4px;padding:1px 6px}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,6,8,.94);border-bottom:1px solid var(--line)}
+main{padding-top:61px}
 .navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;position:relative}
 .logo{font-family:var(--display);font-weight:800;font-stretch:120%;font-size:1rem;text-decoration:none;white-space:nowrap}
 .navlinks{display:flex;gap:22px;list-style:none;margin:0;padding:0}
@@ -407,7 +412,7 @@ footer .linkbtn{color:var(--fg)}
       <div class="minor">
         <article id="p-offertrust"><h3>OfferTrust</h3><p>A portal for verifying recruitment offers before candidates act on them. Built for PromptWars 2026.</p></article>
         <article id="p-visioncraft"><h3>VisionCraft</h3><p>Computer-vision tools in the browser, no Python setup needed. <a href="https://github.com/shreyanshnshukla/visioncraft" target="_blank" rel="noopener">Code on GitHub</a></p></article>
-        <article><h3>This site</h3><p>Hand-written HTML, CSS and JavaScript, with three.js for the 3D scene. No framework, no tracking. The Moon and sky data are calculated in your browser.</p></article>
+        <article><h3>This site</h3><p>Hand-written HTML, CSS and JavaScript, with three.js for the 3D. The background grid is a small wave simulation that bends under your cursor. No framework, no tracking.</p></article>
       </div>
 
       <div class="gh">
@@ -588,6 +593,7 @@ footer .linkbtn{color:var(--fg)}
   <span><button class="linkbtn" id="fruitOpen" type="button">Slice some fruit again</button></span>
 </div></footer>
 
+<canvas id="fabric" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt=""><button type="button" id="lbClose">Close</button></div>
 
@@ -877,7 +883,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMe
 const astro=window.__astro||{phase:.5,illum:1,name:"Moon",drawMoon:null};
 
 let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"})}
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}
 catch(e){document.body.classList.add("no3d")}
 if(renderer)init();
 
@@ -886,7 +892,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,fine?2:1.5));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-const scene=new THREE.Scene();scene.background=new THREE.Color("#060608");
+renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene();
 scene.fog=new THREE.Fog("#060608",26,70);
 const camera=new THREE.PerspectiveCamera(34,1,.1,200);
 const system=new THREE.Group();scene.add(system);          // everything the visitor can spin
@@ -965,6 +972,21 @@ const PLANETS=[
     g.add(new THREE.Points(geo,new THREE.PointsMaterial({color:"#B8C4F0",size:.035,sizeAttenuation:true})));
     g.userData.tick=t=>{const a=geo.attributes.position.array;for(let i=0;i<n;i++){const k=1+.08*Math.sin(t*2.2+i*.37);a[i*3]=base[i*3]*k;a[i*3+1]=base[i*3+1]*k;a[i*3+2]=base[i*3+2]*k}geo.attributes.position.needsUpdate=true};return g}}
 ];
+/* asteroid belt between Avlokan and EatAtEzz */
+const ROCKS=coarseRocks();function coarseRocks(){return fine?220:120}
+const rocks=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:"#7A736B",roughness:.95,flatShading:true}),ROCKS);
+rocks.castShadow=true;system.add(rocks);
+const rockData=[];for(let i=0;i<ROCKS;i++)rockData.push({a:4.08+Math.random()*.42,ang:Math.random()*Math.PI*2,y:(Math.random()-.5)*.32,s:.022+Math.pow(Math.random(),2)*.07,sp:.07+Math.random()*.03,rx:Math.random()*6,ry:Math.random()*6});
+const rockM=new THREE.Matrix4(),rockQ=new THREE.Quaternion(),rockE=new THREE.Euler(),rockP=new THREE.Vector3(),rockS=new THREE.Vector3();
+/* a distant ringed giant, far behind the system */
+function bandTex(){const c=document.createElement("canvas");c.width=16;c.height=256;const x=c.getContext("2d");const cols=["#3A342E","#4A4136","#2E2A27","#564A3C","#3F3730","#2B2826","#4C4338"];
+  let y=0;while(y<256){const hgt=6+Math.random()*26;x.fillStyle=cols[Math.floor(Math.random()*cols.length)];x.fillRect(0,y,16,hgt);y+=hgt}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const giant=new THREE.Group();giant.rotation.z=.32;scene.add(giant);const gDir=new THREE.Vector3();
+giant.add(new THREE.Mesh(new THREE.SphereGeometry(4.2,64,48),new THREE.MeshStandardMaterial({map:bandTex(),roughness:1,fog:false})));
+{const rc=document.createElement("canvas");rc.width=256;rc.height=4;const rx=rc.getContext("2d");for(let i=0;i<256;i++){rx.fillStyle=`rgba(120,110,98,${(.15+.5*Math.abs(Math.sin(i*.09))*(i>30&&i<240?1:0)).toFixed(2)})`;rx.fillRect(i,0,1,4)}
+ const rt=new THREE.CanvasTexture(rc);const rg=new THREE.RingGeometry(5.4,8.6,96,1);const uv=rg.attributes.uv,pp=rg.attributes.position,v3=new THREE.Vector3();
+ for(let i=0;i<uv.count;i++){v3.fromBufferAttribute(pp,i);uv.setXY(i,(v3.length()-5.4)/3.2,.5)}
+ const ring=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:rt,transparent:true,side:THREE.DoubleSide,roughness:1,fog:false}));ring.rotation.x=Math.PI/2.15;giant.add(ring)}
 const hitMat=new THREE.MeshBasicMaterial({visible:false}),hits=[];
 PLANETS.forEach(p=>{
   p.obj=p.make();system.add(p.obj);
@@ -1018,7 +1040,7 @@ canvas.addEventListener("pointerleave",()=>{px=py=0;if(!drag)setFocus(null)});
 /* render only when it can be seen */
 let visible=true,gateUp=!document.getElementById("gate").hidden,running=false,last=0;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()},{threshold:0}).observe(host);
-document.addEventListener("visibilitychange",kick);
+document.addEventListener("visibilitychange",kick);addEventListener("scroll",kick,{passive:true});
 document.addEventListener("gate:opened",()=>{gateUp=true});
 document.addEventListener("gate:closed",()=>{gateUp=false;introStarted=true;kick()});
 if(!gateUp)introStarted=true;
@@ -1040,11 +1062,18 @@ function frame(now){
     p.obj.position.set(Math.cos(ang)*a,p.y*(.4+.6*e)+Math.sin(ang)*p.inc,Math.sin(ang)*a);
     if(!reduce)p.obj.rotation.y+=dt*.25;p.obj.userData.tick&&p.obj.userData.tick(reduce?0:t);
     const s=(focus===p?1.18:1)*(.4+.6*e);p.obj.scale.lerp(scl.set(s,s,s),.15)});
+  for(let i=0;i<ROCKS;i++){const r=rockData[i];if(!reduce&&!gateUp)r.ang+=dt*r.sp*slow;const a=r.a*(.35+.65*e);
+    rockP.set(Math.cos(r.ang)*a,1.35*(.4+.6*e)+r.y,Math.sin(r.ang)*a);rockE.set(r.rx+t*.3,r.ry+t*.2,0);rockQ.setFromEuler(rockE);const ss=r.s*(.4+.6*e);rockS.set(ss,ss*.8,ss);
+    rockM.compose(rockP,rockQ,rockS);rocks.setMatrixAt(i,rockM)}
+  rocks.instanceMatrix.needsUpdate=true;giant.children[0].rotation.y=t*.02;
   /* camera: dolly in after the gate, lean with the pointer */
   camPX+=(px-camPX)*.05;camPY+=(py-camPY)*.05;
-  const dist=(W>1000?21:W>600?20:15.5)+18*(1-e),az=-.55+camPX*.35,el=.5-camPY*.12+(1-e)*.3;
+  const sc=Math.min(1,Math.max(0,scrollY/Math.max(1,H)));
+  const dist=(W>1000?21:W>600?20:15.5)+18*(1-e)+sc*5,az=-.55+camPX*.35-sc*.5,el=.5-camPY*.12+(1-e)*.3+sc*.45;
   camera.position.set(Math.sin(az)*Math.cos(el)*dist,Math.sin(el)*dist+1.2,Math.cos(az)*Math.cos(el)*dist);camera.lookAt(0,1.45,0);
   /* aim the telescope: at the focused planet, otherwise at the Moon */
+  /* the giant keeps a fixed spot in the frame, far behind everything */
+  gDir.set(W>1000?.55:.62,W>1000?.6:.78,.5).unproject(camera).sub(camera.position).normalize();giant.position.copy(camera.position).addScaledVector(gDir,W>1000?50:58);giant.scale.setScalar(W>1000?.5:1);
   yawG.getWorldPosition(pivot);
   if(focus&&focus!=="moon")focus.obj.getWorldPosition(tmp);else tmp.copy(moon.position);
   tmp.sub(pivot);
@@ -1063,6 +1092,7 @@ kick();
 }
 </script>
 
+<script type="module" src="fabric.js"></script>
 <script src="forms.js" defer></script>
 <script src="singularity.js" defer></script>
 </body>
